@@ -109,7 +109,7 @@ function parsePluginList(stdout) {
     ) {
       fail(
         'INVALID_PLUGIN_INVENTORY',
-        'Claude plugin inventory contains an invalid ECC plugin entry'
+        'Claude plugin inventory contains an invalid Agentic Engineering OS plugin entry'
       );
     }
   }
@@ -193,7 +193,7 @@ function assertGitAvailable(options = {}, dependencies = {}) {
         phase: 'preflight',
         recovery: [
           'Install Git from https://git-scm.com/downloads and ensure `git` is on PATH.',
-          'Rerun ECC setup.',
+          'Rerun Agentic Engineering OS setup.',
         ],
       }
     );
@@ -465,7 +465,7 @@ function inspectPluginInventory(plugins, requestedScope) {
       {
         observedScopes,
         recovery: [
-          `ecc setup --mode claude-plugin --scope ${scope} --move-scope --yes`,
+          `agentic-engineering-os setup --mode claude-plugin --scope ${scope} --move-scope --yes`,
         ],
       }
     );
