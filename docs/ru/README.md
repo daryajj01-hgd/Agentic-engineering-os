@@ -340,7 +340,7 @@ Agentic Engineering OS удаляет только файлы, записанн�
 # Существующие slash-style имена команд продолжают работать, пока Agentic Engineering OS мигрирует с commands/.
 
 # Установка через плагин использует каноническую форму с namespace
-/ecc:plan "Добавить аутентификацию пользователей"
+/agentic-engineering-os:plan "Добавить аутентификацию пользователей"
 
 # Ручная установка сохраняет более короткую slash-форму:
 # /plan "Добавить аутентификацию пользователей"
@@ -962,8 +962,8 @@ rules/
 
 | Я хочу... | Использовать | Агент |
 |-----------|---------------|-------|
-| Спланировать новую функцию | `/ecc:plan "Добавить auth"` | planner |
-| Спроектировать архитектуру системы | `/ecc:plan` + агент architect | architect |
+| Спланировать новую функцию | `/agentic-engineering-os:plan "Добавить auth"` | planner |
+| Спроектировать архитектуру системы | `/agentic-engineering-os:plan` + агент architect | architect |
 | Писать код сначала через тесты | skill `tdd-workflow` | tdd-guide |
 | Проверить только что написанный код | `/code-review` | code-reviewer |
 | Исправить падающую сборку | `/build-fix` | build-error-resolver |
@@ -982,7 +982,7 @@ Slash-формы ниже показаны там, где они остаютс�
 
 **Начало новой функции:**
 ```
-/ecc:plan "Добавить OAuth-аутентификацию пользователей"
+/agentic-engineering-os:plan "Добавить OAuth-аутентификацию пользователей"
                                               → planner создаёт blueprint реализации
 tdd-workflow skill                            → tdd-guide принуждает писать тесты сначала
 /code-review                                  → code-reviewer проверяет работу
