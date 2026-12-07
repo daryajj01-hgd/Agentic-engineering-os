@@ -6,9 +6,10 @@ const path = require('path');
 const { isWithinRoot, realpathNearestExisting } = require('../path-safety');
 const { convertWindowsPathToWSL } = require('../install-targets/helpers');
 
-const CURRENT_PLUGIN_ID = 'ecc@ecc';
+const CURRENT_PLUGIN_ID = 'agentic-engineering-os@agentic-engineering-os';
 // Legacy plugin ids, kept so existing installs are still recognized.
 const LEGACY_PLUGIN_IDS = new Set([
+  'ecc@ecc',
   'everything-claude-code@everything-claude-code',
   'everything-claude-code@ecc',
 ]);
@@ -72,6 +73,10 @@ function findManualClaudePlugin(options = {}) {
   const { configDir } = resolveClaudePaths(options);
   const pluginsDir = path.join(configDir, 'plugins');
   const candidates = [
+    ['agentic-engineering-os', '.claude-plugin', 'plugin.json'],
+    ['agentic-engineering-os', 'plugin.json'],
+    ['agentic-engineering-os@agentic-engineering-os', '.claude-plugin', 'plugin.json'],
+    ['agentic-engineering-os@agentic-engineering-os', 'plugin.json'],
     ['ecc', '.claude-plugin', 'plugin.json'],
     ['ecc', 'plugin.json'],
     ['ecc@ecc', '.claude-plugin', 'plugin.json'],
