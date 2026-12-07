@@ -155,11 +155,7 @@
         "mcp-configs",
         "scripts/auto-update.js",
         "scripts/setup-package-manager.js",
-        "scripts/lib/package-manager.js",
-        ".hermes",
-        ".openclaw",
-        ".kimi",
-        ".adal"
+        "scripts/lib/package-manager.js"
       ],
       "targets": [
         "claude",
@@ -1279,43 +1275,11 @@
       "stability": "stable"
     },
     {
-      "id": "docs-ru",
-      "kind": "docs",
-      "description": "Russian (ru) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/ru"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
       "id": "docs-tr",
       "kind": "docs",
       "description": "Turkish (tr) translated reference docs for agents, commands, skills, and rules.",
       "paths": [
         "docs/tr"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-vi-vn",
-      "kind": "docs",
-      "description": "Vietnamese (vi-VN) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/vi-VN"
       ],
       "targets": [
         "claude",
@@ -1343,43 +1307,11 @@
       "stability": "stable"
     },
     {
-      "id": "docs-bn",
-      "kind": "docs",
-      "description": "Bengali (bn) translated reference documentation.",
-      "paths": [
-        "docs/bn"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "light",
-      "stability": "stable"
-    },
-    {
       "id": "docs-de-de",
       "kind": "docs",
       "description": "German (de-DE) translated reference docs for agents, commands, skills, and rules.",
       "paths": [
         "docs/de-DE"
-      ],
-      "targets": [
-        "claude",
-        "claude-project"
-      ],
-      "dependencies": [],
-      "defaultInstall": false,
-      "cost": "heavy",
-      "stability": "stable"
-    },
-    {
-      "id": "docs-uk-ua",
-      "kind": "docs",
-      "description": "Ukrainian (uk-UA) translated reference docs for agents, commands, skills, and rules.",
-      "paths": [
-        "docs/uk-UA"
       ],
       "targets": [
         "claude",
