@@ -37,7 +37,8 @@ jobs:
         run: npm ci
 
       - name: Report context registry digest
-        run: node -e "const { loadContextRegistry } = require('./scripts/lib/context-pack-registry'); console.log('SKILL_REGISTRY_DIGEST=' + loadContextRegistry({ repoRoot: process.cwd() }).registryDigest)"
+        run: |
+          node -e 'const { loadContextRegistry } = require("./scripts/lib/context-pack-registry"); console.log("SKILL_REGISTRY_DIGEST=" + loadContextRegistry({ repoRoot: process.cwd() }).registryDigest)'
 
       - name: Run repository validation and JavaScript tests
         run: npm test
