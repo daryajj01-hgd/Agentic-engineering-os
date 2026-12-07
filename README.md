@@ -1,44 +1,43 @@
 # Agentic Engineering OS
 
-**Agentic Engineering OS** is an independent distribution of an agentic software-engineering toolkit. It brings together reusable agents, skills, commands, rules, hooks, workflows, and installer tooling for AI-assisted development across multiple coding environments.
+**Agentic Engineering OS** is a toolkit for AI-assisted software development. It provides reusable agents, skills, commands, rules, hooks, workflows, and installation tools for multiple coding environments.
 
-> **Upstream and attribution:** This repository is derived from [Everything Claude Code (ECC)](https://github.com/affaan-m/ECC), originally created and maintained by **Affaan Mustafa** and its contributors. This is an independent snapshot/distribution, not an official ECC release and not affiliated with the upstream maintainers.
+## What you get
 
-The upstream MIT license and copyright notice are preserved in [LICENSE](LICENSE). Please retain those notices when redistributing or modifying upstream-derived material.
-
-## What is included
-
-The imported upstream snapshot contains, among other things:
-
-- Agent definitions, reusable skills, commands, rules, and context resources
+- Reusable agents and task-specific skills
+- Commands, rules, and context resources
 - Hooks and workflow automation
-- Harness- and editor-specific configuration for supported environments
-- Installer, validation, audit, and developer tooling
-- JavaScript/Node.js tooling and Python-based utilities
+- Integrations for supported coding assistants and editors
+- Installer, validation, audit, and developer tools
 
-The source tree includes integrations/configuration for environments such as Claude Code, Codex, Cursor, Gemini, OpenCode, Pi, and Zed, as well as additional adapters. Exact capabilities vary by integration; consult the relevant configuration and documentation before enabling a feature.
+The repository includes configuration for environments such as Claude Code, Codex, Cursor, Gemini, OpenCode, Pi, and Zed. Available features differ by environment; check the relevant configuration before enabling them.
 
-## Getting started
-
-### Requirements
+## Requirements
 
 - Git
-- Node.js **18 or newer** and npm for the JavaScript tooling and installer
-- Python **3.11 or newer** for Python utilities and Python tests
-- A supported coding environment for the integration you intend to install
+- Node.js 20 or newer (Node.js 22 is recommended)
+- npm
+- Python 3.11 or newer for Python utilities and Python tests
+- The coding environment you want to configure
 
-Some optional integrations may require their own CLI, credentials, or runtime. Those are not installed or configured automatically by this repository.
+Some optional integrations require their own CLI, credentials, or runtime.
 
-### Clone the repository
+## Install
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/daryajj01-hgd/Agentic-engineering-os.git
 cd Agentic-engineering-os
 ```
 
-### Inspect the installer before applying changes
+Install the Node.js dependencies:
 
-The installer supports a dry-run mode. Start by reviewing its options and available profiles:
+```bash
+npm ci
+```
+
+First inspect the installer options and available profiles:
 
 ```bash
 bash install.sh --help
@@ -46,54 +45,66 @@ node scripts/install-plan.js --list-profiles
 node scripts/install-plan.js --list-components
 ```
 
-Then create and review a dry-run plan for the target and profile you intend to use. For example, after choosing a profile from the list:
+Create a dry-run plan before making changes. Replace the example profile with one shown by `--list-profiles`:
 
 ```bash
-PROFILE_NAME="your-profile"
-TARGET="claude"
-node scripts/install-plan.js --profile "$PROFILE_NAME" --target "$TARGET"
+node scripts/install-plan.js --profile PROFILE_NAME --target claude
 ```
 
-The plan command inspects the proposed installation without modifying the target environment. Review the output and the installer documentation before applying an installation. Do not run an apply command until you understand which files and settings it will change.
-
-The legacy shell entrypoint may install Node dependencies when `node_modules` is absent. It uses `npm install --ignore-scripts --no-audit --no-fund` before invoking the Node installer. You can also install dependencies explicitly with:
+When the plan looks correct, run the installer in dry-run mode for the selected target and profile:
 
 ```bash
-npm install --ignore-scripts --no-audit --no-fund
+bash install.sh --target claude --profile PROFILE_NAME --dry-run
 ```
 
-## Development and validation
+Review the output before applying changes. To perform the installation, run the same command without `--dry-run`:
 
-The repository defines the following project checks:
+```bash
+bash install.sh --target claude --profile PROFILE_NAME
+```
+
+The example above targets Claude Code. Use `bash install.sh --help` to see the supported targets and options for other environments. Do not apply a profile until you have reviewed the planned file operations.
+
+## Development and tests
+
+Install dependencies with `npm ci`, then run:
 
 ```bash
 npm test
-npm run test:python
 npm run lint
 ```
 
-These commands may require development dependencies and Python packages. They have **not** been represented as passing merely because the source snapshot was imported. Run them in your own environment and review any platform-specific prerequisites before relying on the result.
+Python checks require the project's development dependencies:
 
-## Upstream synchronization and snapshot model
+```bash
+python3 -m pip install -e ".[dev]"
+npm run test:python
+```
 
-The `.github/workflows/import-upstream.yml` workflow can be run manually from GitHub Actions to import the latest upstream file snapshot.
+The automated workflow validates the Node.js toolchain on supported CI versions. A passing CI run does not guarantee every optional integration works on every operating system or editor.
 
-- It synchronizes upstream source files into this repository.
-- It deliberately preserves this repository's `README.md` and `.github/workflows/` directory.
-- Other local changes in paths managed by the import may be overwritten or deleted by a future synchronization.
-- The import copies the source tree; it does **not** import the upstream Git commit history.
+## Project structure
 
-Keep project-specific documentation and automation in the excluded paths, or update the synchronization workflow before adding local files elsewhere.
+| Directory | Purpose |
+| --- | --- |
+| `.claude/`, `.codex/`, `.cursor/`, `.gemini/`, `.opencode/`, `.pi/`, `.zed/` | Environment-specific configuration |
+| `agents/` | Agent definitions |
+| `commands/` | Reusable commands |
+| `contexts/` | Context resources |
+| `hooks/` | Hook implementations |
+| `rules/` | Engineering rules |
+| `skills/` | Reusable skills |
+| `scripts/` | Installer and developer tooling |
+| `tests/` | Automated tests |
 
-## Relationship to the upstream project
+## Keeping your installation safe
 
-- **Upstream:** [affaan-m/ECC](https://github.com/affaan-m/ECC)
-- **Original creator/maintainer:** Affaan Mustafa
-- **License:** MIT — see [LICENSE](LICENSE)
-- **This repository:** [daryajj01-hgd/Agentic-engineering-os](https://github.com/daryajj01-hgd/Agentic-engineering-os)
+- Review the dry-run plan before installing.
+- Back up existing configuration before applying changes.
+- Enable only integrations and hooks you understand and need.
+- Keep API keys and other secrets outside version control.
+- Re-run validation after changing configuration or updating the repository.
 
-For upstream release notes, original documentation, contribution policies, and the canonical project status, refer to the upstream repository. Changes made here may diverge from upstream.
+## License
 
-## Status
-
-The upstream source snapshot has been imported successfully. That confirms the repository contents were synchronized; it does **not** certify that every integration works on every platform or that a full installation and test matrix has passed. Validate the specific target environment before using it in production.
+This project is distributed under the MIT License. See [LICENSE](LICENSE) for the license text.
