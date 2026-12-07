@@ -141,7 +141,7 @@ function runTests() {
 
   if (test('marketplace source is the pinned whole repository', () => {
     const source = readPinnedMarketplaceSource(repoRoot);
-    assert.strictEqual(source.url, 'https://github.com/affaan-m/ECC.git');
+    assert.strictEqual(source.url, 'https://github.com/daryajj01-hgd/Agentic-engineering-os.git');
     assert.match(source.sha, SHA_PATTERN);
   })) passed++; else failed++;
 
