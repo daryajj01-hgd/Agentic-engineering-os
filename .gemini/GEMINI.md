@@ -4,7 +4,7 @@ This file provides Gemini CLI with project-wide engineering practices, review st
 
 ## Overview
 
-Agentic Engineering OS provides reusable engineering workflows across supported coding environments. Gemini CLI support is focused on project-local instructions in `.gemini/GEMINI.md`, together with the shared tools and configuration assets installed for the Gemini target.
+Agentic Engineering OS provides reusable engineering workflows across supported coding environments, with 72 specialized agents, 328 skills, and 99 commands. Gemini CLI support is focused on project-local instructions in `.gemini/GEMINI.md`, together with the shared tools and configuration assets installed for the Gemini target.
 
 ## Core workflow
 
