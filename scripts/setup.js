@@ -27,17 +27,17 @@ const AUTO_MIGRATION_CODES = new Set([
 
 function showHelp() {
   process.stdout.write(`
-ECC guided setup
+Agentic Engineering OS setup
 
 Usage:
-  ecc setup
-  ecc setup --mode claude-plugin --scope user|project|local [options]
-  ecc setup --mode claude-plugin --scope project --move-scope [options]
+  agentic-engineering-os setup
+  agentic-engineering-os setup --mode claude-plugin --scope user|project|local [options]
+  agentic-engineering-os setup --mode claude-plugin --scope project --move-scope [options]
 
 Install scopes:
-  user      Global for this user; ECC is available in every project.
-  project   Shared project configuration; the repository can enable ECC for collaborators.
-  local     Private project configuration; ECC is enabled here without committing the choice.
+  user      Global for this user; Agentic Engineering OS is available in every project.
+  project   Shared project configuration; the repository can enable Agentic Engineering OS for collaborators.
+  local     Private project configuration; Agentic Engineering OS is enabled here without committing the choice.
 
 Hook preferences:
   --hooks off|minimal|standard|strict
@@ -53,7 +53,7 @@ Options:
   --json                  Emit machine-readable JSON.
   --help, -h              Show this help.
 
-Re-running setup updates an existing ecc@ecc installation at its detected scope.
+Re-running setup updates an existing Agentic Engineering OS installation at its detected scope.
 Choosing another scope automatically migrates the existing installation.
 Migration installs and verifies the destination before removing the source scope.
 `);
@@ -237,7 +237,7 @@ async function collectInteractiveOptions(options, defaults = {}, providedTermina
       : detectedScopeDefault;
     const scope = options.scope || await askChoice(
       terminal,
-      'Where should Claude enable ecc@ecc?',
+      'Where should Claude enable Agentic Engineering OS?',
       scopeChoices,
       scopeDefaultIndex
     );
@@ -269,7 +269,7 @@ async function collectInteractiveOptions(options, defaults = {}, providedTermina
     const hookDefaultIndex = detectedHookDefault === -1 ? 2 : detectedHookDefault;
     const hooks = options.hooks || await askChoice(
       terminal,
-      'How should ECC hooks run?',
+      'How should automation hooks run?',
       hookChoices,
       hookDefaultIndex
     );
@@ -311,7 +311,7 @@ function printResult(result, json) {
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     return;
   }
-  process.stdout.write(`\nECC ${result.action} ${result.pluginId} at ${result.scope} scope.\n`);
+  process.stdout.write(`\nAgentic Engineering OS ${result.action} ${result.pluginId} at ${result.scope} scope.\n`);
   if (result.sourceScope) {
     process.stdout.write(`Previous scope: ${result.sourceScope}\n`);
   }
@@ -392,7 +392,7 @@ function reconcileClaudePlugin(options) {
 
 function applyClaudePlugin(options, interactive) {
   const spinner = interactive && !options.dryRun && !options.json
-    ? startTerminalSpinner('Applying ECC setup...')
+    ? startTerminalSpinner('Applying Agentic Engineering OS setup...')
     : undefined;
   try {
     return reconcileClaudePlugin(options);
