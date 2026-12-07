@@ -1,23 +1,19 @@
 {
-  "name": "ecc",
+  "name": "agentic-engineering-os",
   "version": "2.2.3",
-  "description": "Harness-native ECC plugin for engineering teams - 71 agents, 311 skills, 97 legacy command shims, reusable hooks, rules, MCP conventions, and operator workflows for Grok Build plus adjacent agent harnesses",
-  "author": {
-    "name": "Affaan Mustafa",
-    "url": "https://x.com/affaanmustafa"
-  },
-  "homepage": "https://ecc.tools",
-  "repository": "https://github.com/affaan-m/ECC",
+  "description": "Agentic Engineering OS toolkit for Grok Build and compatible agent harnesses, with reusable skills, hooks, rules, and workflows.",
+  "homepage": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
+  "repository": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
   "license": "MIT",
   "keywords": [
-    "ecc",
     "agents",
     "skills",
     "hooks",
     "tdd",
     "code-review",
     "security",
-    "workflow"
+    "workflow",
+    "agentic-engineering-os"
   ],
   "logo": "assets/ecc-icon.svg",
   "mcpServers": "",
