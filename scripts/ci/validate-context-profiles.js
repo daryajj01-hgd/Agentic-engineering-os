@@ -12,7 +12,7 @@ function validate(repoRoot) {
   const unknown = Object.keys(triggers).filter(id => !known.has(id));
   if (unknown.length) throw new Error(`Skill triggers reference unknown skills: ${unknown.slice(0, 3).join(', ')}`);
   if (manifest && manifest.registryDigest && manifest.registryDigest !== registry.registryDigest) {
-    throw new Error('Skill triggers manifest is stale: regenerate with scripts/dev/generate-skill-triggers.js');
+    throw new Error(`Skill triggers manifest is stale: expected registryDigest ${registry.registryDigest}; regenerate with scripts/dev/generate-skill-triggers.js`);
   }
   if (manifest && manifest.triggersDigest && digestObject(triggers) !== manifest.triggersDigest) {
     throw new Error('Skill triggers digest mismatch: manifest was edited without updating triggersDigest');
