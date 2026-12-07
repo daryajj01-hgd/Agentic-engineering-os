@@ -723,7 +723,7 @@ test('ecc setup preserves a real terminal for the interactive wizard', () => {
     const result = runInteractiveEccSetup(fixture);
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
     assert.ifError(result.error);
-    assert.match(result.stdout, /Where should Claude enable agentic-engineering-os@agentic-engineering-os\?/);
+    assert.match(result.stdout, /Where should Claude enable Agentic Engineering OS\?/);
     assert.match(result.stdout, /How should ECC hooks run\?/);
     assert.doesNotMatch(result.stdout, /Interactive setup requires a terminal/);
     assertNoSetupSpinner(`${result.stdout}${result.stderr}`);
@@ -956,7 +956,7 @@ test('interactive mode flag still prompts for missing scope and hook choices', (
     });
     assert.ifError(result.error);
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    assert.match(result.stdout, /Where should Claude enable agentic-engineering-os@agentic-engineering-os\?/);
+    assert.match(result.stdout, /Where should Claude enable Agentic Engineering OS\?/);
     assert.match(result.stdout, /How should ECC hooks run\?/);
     assert.match(result.stdout, /Agentic Engineering OS would-install agentic-engineering-os@agentic-engineering-os at local scope/);
     assert.match(result.stdout, /Hook preference: strict/);
