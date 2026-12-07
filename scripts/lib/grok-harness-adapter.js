@@ -10,12 +10,14 @@ const { SHA_PATTERN } = require('./grok-source-identity');
 const GROK_PLUGIN_ROOT_ENV = 'GROK_PLUGIN_ROOT';
 const GROK_HOME_DIRNAME = '.grok';
 const SOURCE_IDENTITY_FILE = '.ecc-source.json';
-const CURRENT_PLUGIN_SLUG = 'ecc';
+const CURRENT_PLUGIN_SLUG = 'agentic-engineering-os';
+const LEGACY_PLUGIN_SLUGS = Object.freeze(['ecc']);
 const DEFAULT_SCRIPT_PROBE = path.join('scripts', 'lib', 'utils.js');
 const DEFAULT_SKILL_PROBE = path.join('skills', 'continuous-learning-v2');
 const SHARED_PLUGIN_ROOT_KEYS = Object.freeze([
   'PLUGIN_ROOT',
   'CLAUDE_PLUGIN_ROOT',
+  'AGENTIC_ENGINEERING_OS_PLUGIN_ROOT',
   'ECC_PLUGIN_ROOT',
 ]);
 
@@ -38,7 +40,7 @@ function toSharedPluginEnv(env = {}) {
 }
 
 function resolveHomeDir(env = process.env) {
-  return trimEnv(env.ECC_GROK_HOME) || os.homedir();
+  return trimEnv(env.AGENTIC_ENGINEERING_OS_GROK_HOME) || trimEnv(env.ECC_GROK_HOME) || os.homedir();
 }
 
 function grokHomeDir(homeDir, pathModule = path) {
@@ -70,25 +72,22 @@ function isCompleteRoot(dir, probe, pathModule = path) {
 
 function listCachedGrokVersions(homeDir, pathModule = path) {
   const versions = [];
-  const cacheBase = pathModule.join(grokHomeDir(homeDir, pathModule), 'plugins', 'cache', CURRENT_PLUGIN_SLUG);
-  try {
-    for (const orgEntry of fs.readdirSync(cacheBase, { withFileTypes: true })) {
-      if (!orgEntry.isDirectory()) continue;
-      const orgPath = pathModule.join(cacheBase, orgEntry.name);
-      for (const versionEntry of fs.readdirSync(orgPath, { withFileTypes: true })) {
-        if (!versionEntry.isDirectory()) continue;
-        const installedRoot = pathModule.join(orgPath, versionEntry.name);
-        const identity = readJsonIfPresent(pathModule.join(installedRoot, SOURCE_IDENTITY_FILE));
-        versions.push({
-          org: orgEntry.name,
-          version: versionEntry.name,
-          installedRoot,
-          sha: identity && identity.sha,
-        });
+  const cacheBases = [CURRENT_PLUGIN_SLUG, ...LEGACY_PLUGIN_SLUGS].map((slug) => pathModule.join(grokHomeDir(homeDir, pathModule), 'plugins', 'cache', slug));
+  for (const cacheBase of cacheBases) {
+    try {
+      for (const orgEntry of fs.readdirSync(cacheBase, { withFileTypes: true })) {
+        if (!orgEntry.isDirectory()) continue;
+        const orgPath = pathModule.join(cacheBase, orgEntry.name);
+        for (const versionEntry of fs.readdirSync(orgPath, { withFileTypes: true })) {
+          if (!versionEntry.isDirectory()) continue;
+          const installedRoot = pathModule.join(orgPath, versionEntry.name);
+          const identity = readJsonIfPresent(pathModule.join(installedRoot, SOURCE_IDENTITY_FILE));
+          versions.push({ org: orgEntry.name, version: versionEntry.name, installedRoot, sha: identity && identity.sha });
+        }
       }
+    } catch {
+      // A missing cache root is normal for a new installation.
     }
-  } catch {
-    return versions;
   }
   return versions;
 }
@@ -110,6 +109,11 @@ function findRootInGrokHome(homeDir, probe, pathModule = path) {
     pathModule.join(grokRoot, 'plugins', CURRENT_PLUGIN_SLUG),
     pathModule.join(grokRoot, 'plugins', `${CURRENT_PLUGIN_SLUG}@${CURRENT_PLUGIN_SLUG}`),
     pathModule.join(grokRoot, 'plugins', 'marketplaces', CURRENT_PLUGIN_SLUG),
+    ...LEGACY_PLUGIN_SLUGS.flatMap((slug) => [
+      pathModule.join(grokRoot, 'plugins', slug),
+      pathModule.join(grokRoot, 'plugins', `${slug}@${slug}`),
+      pathModule.join(grokRoot, 'plugins', 'marketplaces', slug),
+    ]),
   ];
   for (const candidate of candidates) {
     if (isCompleteRoot(candidate, probe, pathModule)) return candidate;
