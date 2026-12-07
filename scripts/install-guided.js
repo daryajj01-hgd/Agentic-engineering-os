@@ -140,7 +140,7 @@ async function askHarnesses(terminal, output) {
     output.write(`  ${index + 1}. ${harness.label} — ${harness.destination}\n`);
   });
   output.write('  all. All three guided harnesses\n');
-  output.write(`\nAdvanced adapters (use ecc install --target): ${ADVANCED_HARNESSES}.\n\n`);
+  output.write(`\nAdvanced adapters (use agentic-engineering-os install --target): ${ADVANCED_HARNESSES}.\n\n`);
   while (true) {
     const answer = await terminal.question('Choose one or more (for example 1,3 or all): ');
     if (answer.length > 1024) {
