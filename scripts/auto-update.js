@@ -133,12 +133,12 @@ function determineInstallCwd(record, repoRoot) {
   return repoRoot;
 }
 
-// Recognized ECC package names. A repo root is only trusted to run its
-// install-apply.js if its package.json identifies it as ECC — otherwise a
+// Recognized project package names. A repo root is only trusted to run its
+// install-apply.js if its package.json identifies it as a trusted project — otherwise a
 // cloned project that ships a nested `evil/{package.json,scripts/install-apply.js}`
 // could drive auto-update into executing attacker code (GHSA-hfpv-w6mp-5g95).
 // 'everything-claude-code' is the legacy 1.x package name, kept for existing checkouts.
-const ECC_PACKAGE_NAMES = new Set(['ecc-universal', 'everything-claude-code']);
+const TRUSTED_PACKAGE_NAMES = new Set(['agentic-engineering-os', 'ecc-universal', 'everything-claude-code']);
 
 function validateRepoRoot(repoRoot) {
   const normalized = path.resolve(repoRoot);
@@ -146,21 +146,21 @@ function validateRepoRoot(repoRoot) {
   const installApplyPath = path.join(normalized, 'scripts', 'install-apply.js');
 
   if (!fs.existsSync(packageJsonPath)) {
-    throw new Error(`Invalid ECC repo root: missing package.json at ${packageJsonPath}`);
+    throw new Error(`Invalid project repo root: missing package.json at ${packageJsonPath}`);
   }
 
   if (!fs.existsSync(installApplyPath)) {
-    throw new Error(`Invalid ECC repo root: missing install script at ${installApplyPath}`);
+    throw new Error(`Invalid project repo root: missing install script at ${installApplyPath}`);
   }
 
   let pkgName = null;
   try {
     pkgName = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8')).name;
   } catch {
-    throw new Error(`Invalid ECC repo root: unreadable package.json at ${packageJsonPath}`);
+    throw new Error(`Invalid project repo root: unreadable package.json at ${packageJsonPath}`);
   }
-  if (!ECC_PACKAGE_NAMES.has(pkgName)) {
-    throw new Error(`Refusing to run install from untrusted repo root ${normalized}: package.json name '${pkgName}' is not an official ECC package.`);
+  if (!TRUSTED_PACKAGE_NAMES.has(pkgName)) {
+    throw new Error(`Refusing to run install from untrusted repo root ${normalized}: package.json name '${pkgName}' is not a trusted project package.`);
   }
 
   return normalized;
