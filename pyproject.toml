@@ -5,9 +5,6 @@ description = "Provider-agnostic LLM abstraction layer"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
-authors = [
-    {name = "Affaan Mustafa", email = "affaan@example.com"}
-]
 keywords = ["llm", "openai", "anthropic", "ollama", "ai"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -37,8 +34,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/affaan-m/ECC"
-Repository = "https://github.com/affaan-m/ECC"
+Homepage = "https://github.com/daryajj01-hgd/Agentic-engineering-os"
+Repository = "https://github.com/daryajj01-hgd/Agentic-engineering-os"
 
 [project.scripts]
 llm-select = "llm.cli.selector:main"
