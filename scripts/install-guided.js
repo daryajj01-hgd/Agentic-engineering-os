@@ -25,14 +25,14 @@ const ADVANCED_HARNESSES = 'Cursor, Antigravity, Gemini CLI, OpenCode, CodeBuddy
 
 function showHelp(output = process.stdout) {
   output.write(`
-ECC guided multi-harness install
+Agentic Engineering OS guided multi-harness install
 
 Usage:
   ecc install --guided
   ecc install --guided --harness claude --harness codex --harness kimi [options]
 
 Guided harnesses:
-  claude  Native Claude Code plugin; choose user, project, or local scope and an ECC hook profile.
+  claude  Native Claude Code plugin; choose user, project, or local scope and a hook profile.
   codex   Native Codex plugin and Codex-owned hook review/trust.
   kimi    Managed project install under ./.kimi-code; ECC hooks are not configured.
 
@@ -51,7 +51,7 @@ Options:
 Advanced managed adapters remain available through explicit ecc install --target commands:
   ${ADVANCED_HARNESSES}
 
-This command configures ECC. It does not install or authenticate provider CLIs.
+This command configures Agentic Engineering OS. It does not install or authenticate provider CLIs.
 `);
 }
 
@@ -135,7 +135,7 @@ async function askChoice(terminal, output, prompt, values, defaultValue) {
 
 async function askHarnesses(terminal, output) {
   const guided = listGuidedHarnesses();
-  output.write('\nWhich coding agents should ECC configure?\n');
+  output.write('\nWhich coding agents should Agentic Engineering OS configure?\n');
   guided.forEach((harness, index) => {
     output.write(`  ${index + 1}. ${harness.label} — ${harness.destination}\n`);
   });
@@ -167,10 +167,10 @@ async function collectInteractiveOptions(options, dependencies = {}) {
     ? await askChoice(terminal, output, 'Where should Claude enable ecc@ecc?', [...VALID_CLAUDE_SCOPES], 'user')
     : options.claudeScope;
   const claudeHooks = includesClaude && !options.claudeHooks
-    ? await askChoice(terminal, output, 'How should ECC hooks run in Claude?', [...VALID_CLAUDE_HOOKS], 'standard')
+    ? await askChoice(terminal, output, 'How should hooks run in Claude?', [...VALID_CLAUDE_HOOKS], 'standard')
     : options.claudeHooks;
   const profile = includesKimi && !options.profile
-    ? await askChoice(terminal, output, 'Which ECC content profile should Kimi receive?', [...VALID_PROFILES], 'core')
+    ? await askChoice(terminal, output, 'Which content profile should Kimi receive?', [...VALID_PROFILES], 'core')
     : options.profile;
   return {
     ...options,
@@ -205,7 +205,7 @@ function validateExecutionMode(options, interactive) {
 }
 
 function printPlan(plan, output) {
-  output.write('\nECC guided install preview\n\n');
+  output.write('\nAgentic Engineering OS guided install preview\n\n');
   output.write('Harness       Channel           Destination\n');
   for (const entry of plan.harnesses) {
     const harness = getHarnessCapability(entry.id);
@@ -225,7 +225,7 @@ function printPlan(plan, output) {
 
 async function confirmPlan(terminal, output) {
   output.write('\n');
-  const answer = await terminal.question('Apply ECC to these harnesses? [y/N]: ');
+  const answer = await terminal.question('Apply Agentic Engineering OS to these harnesses? [y/N]: ');
   return /^y(es)?$/i.test(answer.trim());
 }
 
@@ -296,13 +296,13 @@ async function main(argv = process.argv.slice(2), injected = {}) {
         ownsTerminal = true;
       }
       if (!await confirmPlan(terminal, output)) {
-        output.write('\nECC install cancelled. No changes were made.\n');
+        output.write('\nAgentic Engineering OS installation cancelled. No changes were made.\n');
         return 0;
       }
     }
 
     const spinner = interactive && !options.json
-      ? makeSpinner('Applying ECC to selected harnesses...')
+      ? makeSpinner('Applying Agentic Engineering OS to selected harnesses...')
       : undefined;
     let result;
     try {
@@ -313,14 +313,14 @@ async function main(argv = process.argv.slice(2), injected = {}) {
     if (options.json) {
       output.write(`${JSON.stringify({ dryRun: false, result }, null, 2)}\n`);
     } else if (result.status === 'complete') {
-      output.write(`\nECC configured for ${result.completed.map(item => getHarnessCapability(item.id).label).join(', ')}.\n`);
+      output.write(`\nAgentic Engineering OS configured for ${result.completed.map(item => getHarnessCapability(item.id).label).join(', ')}.\n`);
       renderWelcome({ action: 'installed', interactive, json: false, output });
     } else {
       const retry = buildRetryArguments(plan, result.retryHarnesses);
       errorOutput.write(
-        `ECC stopped at ${sanitizeTerminalText(result.failure.id)}: `
+        `Agentic Engineering OS stopped at ${sanitizeTerminalText(result.failure.id)}: `
         + `${sanitizeTerminalText(result.failure.message)}\n`
-        + `Retry with: ecc-universal install --guided ${retry}\n`
+        + `Retry with: agentic-engineering-os install --guided ${retry}\n`
       );
     }
     return result.status === 'complete' ? 0 : 1;
