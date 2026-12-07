@@ -10,10 +10,10 @@ const {
   OFFICIAL_MARKETPLACE_URL,
   VALID_HOOK_MODES,
   VALID_SCOPES,
-  assertNoConflictingEccPlugins,
+  assertNoConflictingProjectPlugins,
   assertSafeLocalInventory,
   assertGitAvailable,
-  currentEccPlugins,
+  currentProjectPlugins,
   createDryRunClaudeRunner,
   deriveHookMode,
   ensureOfficialMarketplace,
@@ -91,7 +91,7 @@ function destinationEnableRecoveryCommands(paths, destinationScope, setting = ef
 }
 
 function destinationExplicitlyDisabledError(paths, plugins, destinationScope) {
-  const installed = currentEccPlugins(plugins);
+  const installed = currentProjectPlugins(plugins);
   const destination = installed.find(plugin => plugin.scope === destinationScope);
   if (!destination || destination.enabled === true) {
     return null;
@@ -126,8 +126,8 @@ function readPluginInventory(run, projectRoot, phase) {
 }
 
 function assertMigrationInventory(plugins, destinationScope) {
-  assertNoConflictingEccPlugins(plugins);
-  const installed = currentEccPlugins(plugins);
+  assertNoConflictingProjectPlugins(plugins);
+  const installed = currentProjectPlugins(plugins);
   const observedScopes = installed.map(plugin => plugin.scope);
   const uniqueScopes = new Set(observedScopes);
 
@@ -195,8 +195,8 @@ function assertMigrationInventory(plugins, destinationScope) {
 }
 
 function validateExpectedScopes(plugins, expectedScopes, options = {}) {
-  assertNoConflictingEccPlugins(plugins);
-  const installed = currentEccPlugins(plugins);
+  assertNoConflictingProjectPlugins(plugins);
+  const installed = currentProjectPlugins(plugins);
   const observedScopes = installed.map(plugin => plugin.scope);
   const actual = [...observedScopes].sort();
   const expected = [...expectedScopes].sort();
@@ -243,7 +243,7 @@ function plannedActions(migration, destinationScope, marketplaceAction) {
 function verifySourceAndDestination(run, paths, migration, destinationScope, phase) {
   const expectedScopes = [migration.sourceScope, destinationScope];
   const plugins = readPluginInventory(run, paths.projectRoot, phase);
-  const destination = currentEccPlugins(plugins).find(plugin => plugin.scope === destinationScope);
+  const destination = currentProjectPlugins(plugins).find(plugin => plugin.scope === destinationScope);
   return validateExpectedScopes(
     plugins,
     expectedScopes,
@@ -280,8 +280,8 @@ function uninstallSource(run, paths, migration, destinationScope) {
         paths.projectRoot,
         'source-uninstall-verification'
       );
-      assertNoConflictingEccPlugins(plugins);
-      const installed = currentEccPlugins(plugins);
+      assertNoConflictingProjectPlugins(plugins);
+      const installed = currentProjectPlugins(plugins);
       observedScopes = installed.map(plugin => plugin.scope);
       const destination = installed.find(
         plugin => plugin.scope === destinationScope
