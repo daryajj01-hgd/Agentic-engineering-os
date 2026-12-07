@@ -712,7 +712,7 @@ test('ecc setup delegates to the focused setup command', () => {
     timeout: 15000,
   });
   assert.strictEqual(result.status, 0, result.stderr);
-  assert.match(result.stdout, /ECC (guided )?setup/i);
+  assert.match(result.stdout, /Agentic Engineering OS (guided )?setup/i);
   assert.match(result.stdout, /claude-plugin/);
 });
 
@@ -842,7 +842,7 @@ test('all interactive choices from an existing install update or migrate to the 
           );
           assert.match(
             result.stdout,
-            new RegExp(`ECC ${expectedAction} agentic-engineering-os@agentic-engineering-os at ${selectedScope} scope`)
+            new RegExp(`Agentic Engineering OS ${expectedAction} agentic-engineering-os@agentic-engineering-os at ${selectedScope} scope`)
           );
           assert.match(result.stdout, new RegExp(`Hook preference: ${hookMode}`));
 
