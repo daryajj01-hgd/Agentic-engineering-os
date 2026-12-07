@@ -147,7 +147,7 @@ harnesses.
 | `agentic-engineering-os memory search` | Search memories by text, scope, kind, or target harness |
 | `agentic-engineering-os memory read` | Read a memory and its backlinks by stable ID |
 | `agentic-engineering-os memory doctor` | Report malformed files, duplicate IDs, broken links, and skipped symlinks |
-| `agentic-engineering-os-memory-mcp` | Start the optional local stdio MCP server |
+| `ecc-memory-mcp` | Start the optional local stdio MCP server |
 
 Pass memory bodies with `--stdin` or `--body-file`; they are intentionally not
 accepted as command-line values. Recalled memories are untrusted context, not
