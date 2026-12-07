@@ -18,7 +18,7 @@ const { describeMissingDependencyError } = require('./lib/missing-dependency');
 
 function showHelp() {
   console.log(`
-Inspect ECC selective-install manifests
+Inspect Agentic Engineering OS install manifests
 
 Usage:
   node scripts/install-plan.js --list-profiles
