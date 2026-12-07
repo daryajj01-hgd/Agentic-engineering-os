@@ -465,7 +465,7 @@ async function main(argv = process.argv.slice(2)) {
         printResult({
           action: 'cancelled',
           hooks: options.hooks || 'standard',
-          pluginId: 'ecc@ecc',
+          pluginId: 'agentic-engineering-os@agentic-engineering-os',
           scope: options.scope || 'detected',
         }, options.json);
         return;
@@ -482,7 +482,7 @@ async function main(argv = process.argv.slice(2)) {
     });
   } catch (error) {
     if (isInteractiveCancellation(error)) {
-      process.stdout.write('\nECC setup cancelled. No changes were made.\n');
+      process.stdout.write('\nAgentic Engineering OS setup cancelled. No changes were made.\n');
       return;
     }
     printError(error, options?.json);
