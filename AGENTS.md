@@ -1,4 +1,4 @@
-# ECC — Agent Instructions
+# Agentic Engineering OS — Agent Instructions
 
 This is a **production-ready AI coding plugin** providing 72 specialized agents, 328 skills, 99 commands, and automated hook workflows for software development.
 
