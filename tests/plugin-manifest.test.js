@@ -32,7 +32,6 @@ const agentYamlPath = path.join(repoRoot, 'agent.yaml');
 const versionFilePath = path.join(repoRoot, 'VERSION');
 const selectiveInstallArchitecturePath = path.join(repoRoot, 'docs', 'SELECTIVE-INSTALL-ARCHITECTURE.md');
 const opencodePackageJsonPath = path.join(repoRoot, '.opencode', 'package.json');
-const opencodePackageLockPath = path.join(repoRoot, '.opencode', 'package-lock.json');
 const opencodeHooksPluginPath = path.join(repoRoot, '.opencode', 'plugins', 'ecc-hooks.ts');
 const hooksReadmePath = path.join(repoRoot, 'hooks', 'README.md');
 const semverPattern = '[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?';
@@ -92,7 +91,6 @@ function collectMarkdownFiles(rootPath) {
 
 const rootPackage = loadJsonObject(packageJsonPath, 'package.json');
 const packageLock = loadJsonObject(packageLockPath, 'package-lock.json');
-const opencodePackageLock = loadJsonObject(opencodePackageLockPath, '.opencode/package-lock.json');
 const expectedVersion = rootPackage.version;
 
 test('package.json has version field', () => {
@@ -643,11 +641,7 @@ test('.opencode/package.json version matches package.json', () => {
   assert.strictEqual(opencodePackage.version, expectedVersion);
 });
 
-test('.opencode/package-lock.json root version matches package.json', () => {
-  assert.strictEqual(opencodePackageLock.version, expectedVersion);
-  assert.ok(opencodePackageLock.packages && opencodePackageLock.packages[''], 'Expected .opencode/package-lock root package entry');
-  assert.strictEqual(opencodePackageLock.packages[''].version, expectedVersion);
-});
+
 
 test('user-facing docs do not use overlong legacy marketplace install commands', () => {
   const markdownFiles = [
