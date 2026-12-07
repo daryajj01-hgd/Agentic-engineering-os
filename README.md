@@ -14,9 +14,9 @@ Access to 72 agents, 328 skills, and 99 commands is available in this repository
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 | --- | --- | --- | --- | --- |
-| Agents | PASS: 72 agents |
-| Commands | PASS: 99 commands |
-| Skills | PASS: 328 skills |
+| Agents | PASS: 72 agents | Shared definitions | Shared definitions | 12 native adapters |
+| Commands | PASS: 99 commands | Shared definitions | Prompt-based | 31 native commands |
+| Skills | PASS: 328 skills | Shared definitions | 10 native skills | 37 native skills |
 
 ## What you get
 
