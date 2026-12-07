@@ -1,6 +1,6 @@
 # Agentic Engineering OS
 
-Agentic Engineering OS is a toolkit for AI-assisted software engineering across supported coding environments. It combines reusable agents, skills, commands, rules, hooks, and workflow automation.
+Agentic Engineering OS is a toolkit for AI-assisted software engineering across supported coding environments, with 72 specialized agents, 328 skills, and 99 commands. It combines reusable agents, skills, commands, rules, hooks, and workflow automation.
 
 ## Operating principles
 
