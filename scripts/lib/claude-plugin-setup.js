@@ -19,9 +19,9 @@ const {
   resolveClaudePaths,
 } = require('./install/inventory');
 
-const OFFICIAL_MARKETPLACE_NAME = 'ecc';
-const OFFICIAL_MARKETPLACE_REPO = 'affaan-m/ecc';
-const OFFICIAL_MARKETPLACE_URL = 'https://github.com/affaan-m/ECC';
+const OFFICIAL_MARKETPLACE_NAME = 'agentic-engineering-os';
+const OFFICIAL_MARKETPLACE_REPO = 'daryajj01-hgd/agentic-engineering-os';
+const OFFICIAL_MARKETPLACE_URL = 'https://github.com/daryajj01-hgd/Agentic-engineering-os';
 const PROVIDER_COMMAND_TIMEOUT_MS = 120 * 1000;
 const VALID_SCOPES = new Set(['user', 'project', 'local']);
 const VALID_HOOK_MODES = new Set(['off', 'minimal', 'standard', 'strict']);
@@ -95,6 +95,7 @@ function parsePluginList(stdout) {
   for (const plugin of plugins) {
     const isRelevant = plugin && (
       plugin.id === CURRENT_PLUGIN_ID
+      || String(plugin.id || '').startsWith('agentic-engineering-os@')
       || String(plugin.id || '').startsWith('ecc@')
       || LEGACY_PLUGIN_IDS.has(plugin.id)
       // Legacy install id prefix, kept for existing installs.
@@ -127,7 +128,7 @@ function parseMarketplaceList(stdout) {
     ) {
       fail(
         'INVALID_MARKETPLACE_INVENTORY',
-        'Claude marketplace inventory contains an invalid `ecc` entry'
+        'Claude marketplace inventory contains an invalid Agentic Engineering OS entry'
       );
     }
   }
@@ -187,7 +188,7 @@ function assertGitAvailable(options = {}, dependencies = {}) {
   if (result.error?.code === 'ENOENT') {
     fail(
       'GIT_NOT_FOUND',
-      'Git is required for Claude marketplace setup but `git` is not on PATH. Install Git, ensure `git` is on PATH, then rerun ECC setup.',
+      'Git is required for Claude marketplace setup but `git` is not on PATH. Install Git, ensure `git` is on PATH, then rerun Agentic Engineering OS setup.',
       {
         phase: 'preflight',
         recovery: [
@@ -204,7 +205,7 @@ function assertGitAvailable(options = {}, dependencies = {}) {
       `Git is required for Claude marketplace setup but could not run${detail ? `: ${detail}` : '.'}`,
       {
         phase: 'preflight',
-        recovery: ['Repair Git, ensure `git --version` succeeds, then rerun ECC setup.'],
+        recovery: ['Repair Git, ensure `git --version` succeeds, then rerun Agentic Engineering OS setup.'],
       }
     );
   }
@@ -260,7 +261,7 @@ function runClaude(args, options = {}, dependencies = {}) {
     if (result.error.code === 'ENOENT') {
       fail(
         'CLAUDE_NOT_FOUND',
-        'Claude Code is not installed or `claude` is not on PATH. Install Claude Code, then rerun ECC setup.',
+        'Claude Code is not installed or `claude` is not on PATH. Install Claude Code, then rerun Agentic Engineering OS setup.',
         { phase: options.phase || 'inventory' }
       );
     }
@@ -423,7 +424,7 @@ function assertNoConflictingEccPlugins(plugins) {
   if (conflictingEcc) {
     fail(
       'DUPLICATE_ECC_PLUGIN',
-      `${conflictingEcc.id} is already installed and would duplicate ECC surfaces. Uninstall it before setting up ${CURRENT_PLUGIN_ID}.`,
+      `${conflictingEcc.id} is already installed and would duplicate project surfaces. Uninstall it before setting up ${CURRENT_PLUGIN_ID}.`,
       {
         observedScopes: [conflictingEcc.scope],
         recovery: [
@@ -482,7 +483,7 @@ function assertSafeLocalInventory(options) {
   if (manual) {
     fail(
       'MANUAL_PLUGIN_INSTALL',
-      `A manual ECC plugin layout exists at ${manual.manifestPath}. Remove or migrate the manual install before setup.`
+      `A manual Agentic Engineering OS plugin layout exists at ${manual.manifestPath}. Remove or migrate the manual install before setup.`
     );
   }
   let managedInstalls;
@@ -495,7 +496,7 @@ function assertSafeLocalInventory(options) {
   if (overlap) {
     fail(
       'MANAGED_INSTALL_OVERLAP',
-      `Managed ECC content at ${overlap.statePath} overlaps the Claude plugin. Remove that managed overlap before setup.`
+      `Managed project content at ${overlap.statePath} overlaps the Claude plugin. Remove that managed overlap before setup.`
     );
   }
   return managedInstalls;
@@ -507,7 +508,7 @@ function ensureOfficialMarketplace(options) {
   if (existing && !isOfficialMarketplace(existing)) {
     fail(
       'MARKETPLACE_COLLISION',
-      'Refusing the `ecc` marketplace collision because it is not the official affaan-m/ECC source.'
+      'Refusing the marketplace name collision because the existing source does not match this repository.'
     );
   }
 
@@ -536,7 +537,7 @@ function ensureOfficialMarketplace(options) {
   if (!verified || !isOfficialMarketplace(verified)) {
     fail(
       'MARKETPLACE_VERIFICATION_FAILED',
-      'Could not verify the official ECC marketplace after the marketplace change.',
+      'Could not verify the Agentic Engineering OS marketplace after the marketplace change.',
       { phase: 'marketplace-verification' }
     );
   }
@@ -632,7 +633,7 @@ function setupClaudePlugin(options = {}, dependencies = {}) {
   if (namedMarketplace && !isOfficialMarketplace(namedMarketplace)) {
     fail(
       'MARKETPLACE_COLLISION',
-      'Refusing the `ecc` marketplace collision because it is not the official affaan-m/ECC source.'
+      'Refusing the marketplace name collision because the existing source does not match this repository.'
     );
   }
 
