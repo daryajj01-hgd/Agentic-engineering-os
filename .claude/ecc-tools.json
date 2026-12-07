@@ -3,7 +3,7 @@
   "schemaVersion": "1.0",
   "generatedBy": "ecc-tools",
   "generatedAt": "2026-03-20T12:07:36.496Z",
-  "repo": "https://github.com/affaan-m/ECC",
+  "repo": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
   "profiles": {
     "requested": "full",
     "recommended": "full",
@@ -230,7 +230,7 @@
     {
       "moduleId": "runtime-core",
       "path": ".codex/config.toml",
-      "description": "Repo-local Codex MCP and multi-agent baseline aligned with ECC defaults."
+      "description": "Repo-local Codex MCP and multi-agent baseline aligned with Agentic Engineering OS defaults."
     },
     {
       "moduleId": "runtime-core",
@@ -270,7 +270,7 @@
     {
       "moduleId": "team-config-sync",
       "path": ".claude/team/ecc-team-config.json",
-      "description": "Team config scaffold that points collaborators at the shared ECC bundle."
+      "description": "Team config scaffold that points collaborators at the shared Agentic Engineering OS bundle."
     },
     {
       "moduleId": "enterprise-controls",
