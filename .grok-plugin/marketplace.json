@@ -1,34 +1,29 @@
 {
-  "name": "ecc",
-  "description": "Harness-native ECC skills, hooks, rules, MCP conventions, and operator workflows",
+  "name": "agentic-engineering-os",
+  "description": "Agentic Engineering OS skills, hooks, rules, and operator workflows",
   "owner": {
-    "name": "Affaan Mustafa",
-    "email": "me@affaanmustafa.com"
+    "name": "daryajj01-hgd"
   },
   "plugins": [
     {
-      "name": "ecc",
-      "description": "Harness-native ECC operator layer - 71 agents, 311 skills, 97 legacy command shims, reusable hooks, rules, selective install profiles, and production-ready workflows for Grok Build, Claude Code, Codex, OpenCode, Cursor, and related agent harnesses",
+      "name": "agentic-engineering-os",
+      "description": "Reusable skills, hooks, rules, selective install profiles, and engineering workflows for supported agent harnesses.",
       "version": "2.2.3",
-      "author": {
-        "name": "Affaan Mustafa",
-        "email": "me@affaanmustafa.com"
-      },
-      "homepage": "https://ecc.tools",
-      "repository": "https://github.com/affaan-m/ECC",
+      "homepage": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
+      "repository": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
       "license": "MIT",
       "keywords": [
-        "ecc",
         "agents",
         "skills",
         "hooks",
         "tdd",
-        "code-review"
+        "code-review",
+        "agentic-engineering-os"
       ],
       "category": "development",
       "source": {
         "source": "url",
-        "url": "https://github.com/affaan-m/ECC.git",
+        "url": "https://github.com/daryajj01-hgd/Agentic-engineering-os.git",
         "sha": "4dc322a288af0acfd76018ed51bf5bfe76eb5d2a"
       }
     }
