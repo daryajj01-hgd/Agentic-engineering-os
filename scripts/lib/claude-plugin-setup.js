@@ -395,11 +395,11 @@ function writeClaudePluginOptions(settingsPath, hooks) {
   return settingsPath;
 }
 
-function currentEccPlugins(plugins) {
+function currentProjectPlugins(plugins) {
   return plugins.filter(plugin => plugin?.id === CURRENT_PLUGIN_ID);
 }
 
-function assertNoConflictingEccPlugins(plugins) {
+function assertNoConflictingProjectPlugins(plugins) {
   const legacy = plugins.find(plugin => (
     LEGACY_PLUGIN_IDS.has(plugin?.id)
     // Legacy install id prefix, kept for existing installs.
@@ -436,8 +436,8 @@ function assertNoConflictingEccPlugins(plugins) {
 }
 
 function inspectPluginInventory(plugins, requestedScope) {
-  assertNoConflictingEccPlugins(plugins);
-  const installed = currentEccPlugins(plugins);
+  assertNoConflictingProjectPlugins(plugins);
+  const installed = currentProjectPlugins(plugins);
   const observedScopes = installed.map(plugin => plugin.scope);
   if (installed.length > 1 || new Set(observedScopes).size !== observedScopes.length) {
     fail(
@@ -552,7 +552,7 @@ function verifyPluginAtScope(options) {
       { cwd: options.projectRoot, phase: options.phase || 'plugin-verification' }
     ).stdout
   );
-  const installed = currentEccPlugins(plugins);
+  const installed = currentProjectPlugins(plugins);
   const valid = (
     installed.length === 1
     && installed[0].scope === options.scope
@@ -698,11 +698,11 @@ module.exports = {
   VALID_HOOK_MODES,
   VALID_SCOPES,
   buildWindowsCommandLine,
-  assertNoConflictingEccPlugins,
+  assertNoConflictingProjectPlugins,
   assertSafeLocalInventory,
   assertGitAvailable,
   createDryRunClaudeRunner,
-  currentEccPlugins,
+  currentProjectPlugins,
   deriveHookMode,
   ensureOfficialMarketplace,
   ensurePluginAtScope,
