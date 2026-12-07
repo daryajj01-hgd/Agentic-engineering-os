@@ -2,6 +2,22 @@
 
 **Agentic Engineering OS** is a toolkit for AI-assisted software development. It provides reusable agents, skills, commands, rules, hooks, workflows, and installation tools for multiple coding environments.
 
+## Catalog
+
+Access to 72 agents, 328 skills, and 99 commands is available in this repository.
+
+```text
+|-- agents/ # 72 specialized subagents for delegation
+|-- commands/ # 99 maintained slash-command shims
+|-- skills/ # 328 reusable workflows loaded on demand
+```
+
+| Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
+| --- | --- | --- | --- | --- |
+| Agents | PASS: 72 agents |
+| Commands | PASS: 99 commands |
+| Skills | PASS: 328 skills |
+
 ## What you get
 
 - Reusable agents and task-specific skills
