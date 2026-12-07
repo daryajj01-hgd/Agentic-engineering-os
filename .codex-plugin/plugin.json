@@ -1,14 +1,9 @@
 {
-  "name": "ecc",
+  "name": "agentic-engineering-os",
   "version": "2.2.3",
-  "description": "Harness-native ECC workflows for Codex: shared skills, production-ready MCP configs, and selective-install-aligned conventions for TDD, security scanning, code review, and autonomous development.",
-  "author": {
-    "name": "Affaan Mustafa",
-    "email": "me@affaanmustafa.com",
-    "url": "https://x.com/affaanmustafa"
-  },
-  "homepage": "https://ecc.tools",
-  "repository": "https://github.com/affaan-m/ECC",
+  "description": "Agentic Engineering OS workflows for Codex: reusable skills, tool configurations, engineering practices, and automation.",
+  "homepage": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
+  "repository": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
   "license": "MIT",
   "keywords": [
     "codex",
@@ -24,17 +19,17 @@
   "mcpServers": "./.mcp.json",
   "hooks": "./hooks/codex-hooks.json",
   "interface": {
-    "displayName": "ECC",
-    "shortDescription": "281 ECC skills plus MCP configs for TDD, security, code review, and autonomous development.",
-    "longDescription": "ECC is a harness-native operator system for Codex and adjacent agent harnesses. It packages reusable skills, MCP configs, TDD workflows, security scanning, code review, architecture decisions, operator workflows, and release gates in one installable plugin.",
-    "developerName": "Affaan Mustafa",
+    "displayName": "Agentic Engineering OS",
+    "shortDescription": "Reusable skills, workflows, and engineering automation for Codex.",
+    "longDescription": "Agentic Engineering OS provides reusable skills, tool configurations, test-driven development workflows, security review, code review, architecture guidance, and engineering automation.",
+    "developerName": "Agentic Engineering OS",
     "category": "Coding",
     "capabilities": [
       "Interactive",
       "Read",
       "Write"
     ],
-    "websiteURL": "https://ecc.tools",
+    "websiteURL": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "brandColor": "#E07856",
