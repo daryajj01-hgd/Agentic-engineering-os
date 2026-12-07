@@ -49,7 +49,9 @@ node scripts/install-plan.js --list-components
 Then create and review a dry-run plan for the target and profile you intend to use. For example, after choosing a profile from the list:
 
 ```bash
-node scripts/install-plan.js --profile <profile-name> --target <target>
+PROFILE_NAME="your-profile"
+TARGET="claude"
+node scripts/install-plan.js --profile "$PROFILE_NAME" --target "$TARGET"
 ```
 
 The plan command inspects the proposed installation without modifying the target environment. Review the output and the installer documentation before applying an installation. Do not run an apply command until you understand which files and settings it will change.
