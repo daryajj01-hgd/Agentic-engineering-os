@@ -423,7 +423,7 @@ function assertNoConflictingProjectPlugins(plugins) {
   ));
   if (conflictingEcc) {
     fail(
-      'DUPLICATE_ECC_PLUGIN',
+      'DUPLICATE_PLUGIN_INSTALLATION',
       `${conflictingEcc.id} is already installed and would duplicate project surfaces. Uninstall it before setting up ${CURRENT_PLUGIN_ID}.`,
       {
         observedScopes: [conflictingEcc.scope],
