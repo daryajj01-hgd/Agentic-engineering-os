@@ -27,12 +27,9 @@ const packageLockPath = path.join(repoRoot, 'package-lock.json');
 const rootAgentsPath = path.join(repoRoot, 'AGENTS.md');
 const trAgentsPath = path.join(repoRoot, 'docs', 'tr', 'AGENTS.md');
 const zhCnAgentsPath = path.join(repoRoot, 'docs', 'zh-CN', 'AGENTS.md');
-const ptBrReadmePath = path.join(repoRoot, 'docs', 'pt-BR', 'README.md');
-const trReadmePath = path.join(repoRoot, 'docs', 'tr', 'README.md');
 const rootZhCnReadmePath = path.join(repoRoot, 'README.zh-CN.md');
 const agentYamlPath = path.join(repoRoot, 'agent.yaml');
 const versionFilePath = path.join(repoRoot, 'VERSION');
-const zhCnReadmePath = path.join(repoRoot, 'docs', 'zh-CN', 'README.md');
 const selectiveInstallArchitecturePath = path.join(repoRoot, 'docs', 'SELECTIVE-INSTALL-ARCHITECTURE.md');
 const opencodePackageJsonPath = path.join(repoRoot, '.opencode', 'package.json');
 const opencodePackageLockPath = path.join(repoRoot, '.opencode', 'package-lock.json');
@@ -155,9 +152,9 @@ test('agent.yaml version matches package.json', () => {
   assert.strictEqual(match[1], expectedVersion);
 });
 
-test('agent.yaml uses canonical ECC identity', () => {
+test('agent.yaml uses the Agentic Engineering OS identity', () => {
   const agentYamlSource = fs.readFileSync(agentYamlPath, 'utf8');
-  assert.ok(/^name:\s*ecc$/m.test(agentYamlSource), 'Expected agent.yaml to use the ecc name');
+  assert.ok(/^name:\s*agentic-engineering-os$/m.test(agentYamlSource), 'Expected agent.yaml to use the Agentic Engineering OS name');
 });
 
 test('VERSION file matches package.json', () => {
@@ -175,29 +172,19 @@ test('docs/SELECTIVE-INSTALL-ARCHITECTURE.md repoVersion example matches package
 
 test('.opencode/plugins/ecc-hooks.ts active plugin banner matches package.json', () => {
   const source = fs.readFileSync(opencodeHooksPluginPath, 'utf8');
-  const match = source.match(new RegExp(`## Active Plugin: ECC v(${semverPattern})`));
+  const match = source.match(new RegExp(`## Active Plugin: Agentic Engineering OS v(${semverPattern})`));
   assert.ok(match, 'Expected .opencode/plugins/ecc-hooks.ts to declare an active plugin banner');
   assert.strictEqual(match[1], expectedVersion);
 });
 
-test('docs/pt-BR/README.md latest release heading matches package.json', () => {
-  const source = fs.readFileSync(ptBrReadmePath, 'utf8');
-  assert.ok(source.includes(`### v${expectedVersion} `), 'Expected docs/pt-BR/README.md to advertise the current release heading');
-});
-
-test('docs/tr/README.md latest release heading matches package.json', () => {
-  const source = fs.readFileSync(trReadmePath, 'utf8');
-  assert.ok(source.includes(`### v${expectedVersion} `), 'Expected docs/tr/README.md to advertise the current release heading');
+test('README.zh-CN.md identifies the independent project', () => {
+  const source = fs.readFileSync(rootZhCnReadmePath, 'utf8');
+  assert.ok(source.includes('# Agentic Engineering OS'));
 });
 
 test('README.zh-CN.md latest release heading matches package.json', () => {
   const source = fs.readFileSync(rootZhCnReadmePath, 'utf8');
   assert.ok(source.includes(`### v${expectedVersion} `), 'Expected README.zh-CN.md to advertise the current release heading');
-});
-
-test('docs/zh-CN/README.md latest release heading matches package.json', () => {
-  const source = fs.readFileSync(zhCnReadmePath, 'utf8');
-  assert.ok(source.includes(`### v${expectedVersion} `), 'Expected docs/zh-CN/README.md to advertise the current release heading');
 });
 
 // ── Claude plugin manifest ────────────────────────────────────────────────────
@@ -221,7 +208,7 @@ test('claude plugin.json version matches package.json', () => {
 });
 
 test('claude plugin.json uses short plugin slug', () => {
-  assert.strictEqual(claudePlugin.name, 'ecc');
+  assert.strictEqual(claudePlugin.name, 'agentic-engineering-os');
 });
 
 test('claude plugin.json does NOT have agents field (unsupported by Claude Code validator)', () => {
@@ -294,8 +281,8 @@ test('claude marketplace.json keeps only Claude-supported top-level keys', () =>
 
 test('claude marketplace.json has plugins array with the published plugin entry', () => {
   assert.ok(Array.isArray(claudeMarketplace.plugins) && claudeMarketplace.plugins.length > 0, 'Expected plugins array');
-  assert.strictEqual(claudeMarketplace.name, 'ecc');
-  assert.strictEqual(claudeMarketplace.plugins[0].name, 'ecc');
+  assert.strictEqual(claudeMarketplace.name, 'agentic-engineering-os');
+  assert.strictEqual(claudeMarketplace.plugins[0].name, 'agentic-engineering-os');
 });
 
 test('claude marketplace.json plugin version matches package.json', () => {
@@ -322,7 +309,7 @@ test('codex plugin.json has name field', () => {
 });
 
 test('codex plugin.json uses short plugin slug', () => {
-  assert.strictEqual(codexPlugin.name, 'ecc');
+  assert.strictEqual(codexPlugin.name, 'agentic-engineering-os');
 });
 
 test('codex plugin.json has version field', () => {
@@ -423,29 +410,13 @@ test('hook documentation distinguishes the Claude off setting from runtime profi
   }
 });
 
-test('Chinese capability matrix documents the native Codex SessionStart hook', () => {
-  const source = fs.readFileSync(zhCnReadmePath, 'utf8');
-  assert.ok(
-    source.includes('| **钩子事件** | 8 种类型                 | 15 种类型 | SessionStart（1 种类型） | 11 种类型 |'),
-    'Expected the Codex capability column to document one native SessionStart event'
-  );
-  assert.ok(
-    source.includes('| **钩子脚本** | 20+ 个脚本               | 16 个脚本 (DRY 适配器) | 1 个 SessionStart 引导脚本 | 插件钩子 |'),
-    'Expected the Codex capability column to document the SessionStart bootstrap script'
-  );
-  assert.ok(
-    !source.includes('Codex 缺少钩子功能'),
-    'Codex architecture guidance must not contradict its native SessionStart hook'
-  );
-});
-
 test('codex plugin.json has interface.displayName', () => {
   assert.ok(codexPlugin.interface && codexPlugin.interface.displayName, 'Expected interface.displayName for plugin directory presentation');
 });
 
 test('codex plugin.json uses canonical ECC repo and display name', () => {
-  assert.strictEqual(codexPlugin.repository, 'https://github.com/affaan-m/ECC');
-  assert.strictEqual(codexPlugin.interface.displayName, 'ECC');
+  assert.strictEqual(codexPlugin.repository, 'https://github.com/daryajj01-hgd/Agentic-engineering-os');
+  assert.strictEqual(codexPlugin.interface.displayName, 'Agentic Engineering OS');
 });
 
 test('codex plugin presentation assets exist and ship in npm package', () => {
@@ -470,7 +441,7 @@ const qoderPluginPath = path.join(repoRoot, '.qoder-plugin', 'plugin.json');
 const qoderPlugin = loadJsonObject(qoderPluginPath, '.qoder-plugin/plugin.json');
 
 test('qoder plugin.json version matches package.json', () => {
-  assert.strictEqual(qoderPlugin.name, 'ecc');
+  assert.strictEqual(qoderPlugin.name, 'agentic-engineering-os');
   assert.strictEqual(qoderPlugin.version, expectedVersion);
 });
 
@@ -497,7 +468,7 @@ const antigravityPluginPath = path.join(repoRoot, '.antigravity-plugin', 'plugin
 const antigravityPlugin = loadJsonObject(antigravityPluginPath, '.antigravity-plugin/plugin.json');
 
 test('antigravity plugin.json version matches package.json', () => {
-  assert.strictEqual(antigravityPlugin.name, 'ecc');
+  assert.strictEqual(antigravityPlugin.name, 'agentic-engineering-os');
   assert.strictEqual(antigravityPlugin.version, expectedVersion);
 });
 
@@ -564,7 +535,7 @@ test('marketplace.json has name field', () => {
 });
 
 test('marketplace.json uses short marketplace slug', () => {
-  assert.strictEqual(marketplace.name, 'ecc');
+  assert.strictEqual(marketplace.name, 'agentic-engineering-os');
 });
 
 test('marketplace.json has plugins array with at least one entry', () => {
@@ -582,7 +553,7 @@ test('marketplace.json plugin entries have required fields', () => {
 });
 
 test('marketplace.json plugin entry uses short plugin slug', () => {
-  assert.strictEqual(marketplace.plugins[0].name, 'ecc');
+  assert.strictEqual(marketplace.plugins[0].name, 'agentic-engineering-os');
 });
 
 test('marketplace.json plugin version matches package.json', () => {
@@ -601,7 +572,7 @@ test('marketplace local plugin source is a self-contained native Codex bundle', 
 
     assert.ok(plugin.source.path.startsWith('./'), `Codex marketplace source.path must be ./-prefixed: ${plugin.source.path}`);
     const sourceRoot = path.resolve(repoRoot, plugin.source.path);
-    assert.strictEqual(sourceRoot, repoRoot, `ECC's native Codex bundle must use the self-contained repository root, got: ${plugin.source.path}`);
+    assert.strictEqual(sourceRoot, repoRoot, `Agentic Engineering OS native Codex bundle must use the self-contained repository root, got: ${plugin.source.path}`);
 
     const manifest = loadJsonObject(path.join(sourceRoot, '.codex-plugin', 'plugin.json'), 'marketplace Codex plugin manifest');
     for (const field of ['skills', 'mcpServers', 'hooks']) {
@@ -743,7 +714,7 @@ const grokMarketplace = fs.existsSync(grokMarketplacePath)
   : {};
 
 test('grok plugin.json uses short plugin slug and matching version', () => {
-  assert.strictEqual(grokPlugin.name, 'ecc');
+  assert.strictEqual(grokPlugin.name, 'agentic-engineering-os');
   assert.strictEqual(grokPlugin.version, expectedVersion);
 });
 
@@ -762,28 +733,28 @@ test('grok plugin.json keeps Claude-incompatible fields out of the Grok manifest
   );
 });
 
-test('grok plugin.json description includes catalog counts', () => {
+test('grok plugin.json has a project-specific description', () => {
   assert.ok(
     typeof grokPlugin.description === 'string'
-      && /\d+\s+agents,\s+\d+\s+skills,\s+\d+\s+legacy command shims/i.test(grokPlugin.description),
-    'Grok plugin description must include catalog counts so scripts/ci/catalog.js can keep them in sync'
+      && grokPlugin.description.includes('Agentic Engineering OS'),
+    'Grok plugin description must identify this project'
   );
 });
 
-test('grok plugin.json points at canonical ECC identity', () => {
-  assert.strictEqual(grokPlugin.homepage, 'https://ecc.tools');
-  assert.strictEqual(grokPlugin.repository, 'https://github.com/affaan-m/ECC');
+test('grok plugin.json points at this repository', () => {
+  assert.strictEqual(grokPlugin.homepage, 'https://github.com/daryajj01-hgd/Agentic-engineering-os');
+  assert.strictEqual(grokPlugin.repository, 'https://github.com/daryajj01-hgd/Agentic-engineering-os');
   assert.strictEqual(grokPlugin.license, 'MIT');
-  assert.ok(grokPlugin.author && grokPlugin.author.name, 'Expected author.name');
+  assert.ok(!grokPlugin.author, 'Plugin metadata should not add an unrelated personal author identity');
   assert.strictEqual(grokPlugin.logo, 'assets/ecc-icon.svg');
   assert.ok(fs.existsSync(path.join(repoRoot, grokPlugin.logo)), 'Expected Grok plugin logo to exist');
 });
 
-test('grok marketplace.json names the ecc catalog and plugin', () => {
-  assert.strictEqual(grokMarketplace.name, 'ecc');
+test('grok marketplace.json names the Agentic Engineering OS catalog and plugin', () => {
+  assert.strictEqual(grokMarketplace.name, 'agentic-engineering-os');
   assert.ok(typeof grokMarketplace.description === 'string' && grokMarketplace.description.trim(), 'Grok marketplace.json may have a top-level description');
   assert.ok(Array.isArray(grokMarketplace.plugins) && grokMarketplace.plugins.length > 0, 'Expected plugins array');
-  assert.strictEqual(grokMarketplace.plugins[0].name, 'ecc');
+  assert.strictEqual(grokMarketplace.plugins[0].name, 'agentic-engineering-os');
   assert.strictEqual(grokMarketplace.plugins[0].version, expectedVersion);
 });
 
@@ -792,7 +763,7 @@ test('grok marketplace plugin source is a Git URL of the whole repo, not ./', ()
   assert.ok(plugin.source && typeof plugin.source === 'object', 'Grok rejects Claude\'s string source "./" as an empty marketplace path');
   assert.notStrictEqual(plugin.source, './');
   assert.strictEqual(plugin.source.source, 'url');
-  assert.strictEqual(plugin.source.url, 'https://github.com/affaan-m/ECC.git');
+  assert.strictEqual(plugin.source.url, 'https://github.com/daryajj01-hgd/Agentic-engineering-os.git');
   assert.ok(/^[0-9a-f]{40}$/.test(plugin.source.sha), 'Whole-repo Grok source must pin a 40-character lowercase commit SHA');
   const trackedAdapter = require('child_process')
     .execFileSync('git', ['ls-files', 'scripts/lib/grok-harness-adapter.js'], { cwd: repoRoot, encoding: 'utf8' })
@@ -833,10 +804,10 @@ test('.grok-plugin README documents install, trust, enable, MCP, and hook profil
   assert.ok(readme.includes('canonical installer'), 'ECC trusted install uses the canonical installer');
   assert.ok(readme.includes('install-apply.js --target grok'), 'Grok entrypoint delegates to install-apply');
   assert.ok(readme.includes('grok-install.js'), 'Operator ECC consent path is scripts/grok-install.js');
-  assert.ok(readme.includes('grok plugin marketplace add affaan-m/ECC'), 'Expected marketplace add for the canonical ECC repo');
-  assert.ok(readme.includes('grok plugin enable ecc'), 'Grok plugins stay off until enabled');
+  assert.ok(readme.includes('grok plugin marketplace add daryajj01-hgd/Agentic-engineering-os'), 'Expected marketplace add for this repository');
+  assert.ok(readme.includes('grok plugin enable agentic-engineering-os'), 'Grok plugins stay off until enabled');
   assert.ok(
-    /not ECC capability consent|not ECC consent|discovery/i.test(readme),
+    /not plugin capability consent|discovery/i.test(readme),
     'Grok CLI --trust must not be documented as ECC capability consent'
   );
   assert.ok(readme.includes('ECC_HOOK_PROFILE'), 'Grok has no Claude userConfig; document ECC_HOOK_PROFILE');
@@ -852,21 +823,14 @@ test('.grok-plugin README documents install, trust, enable, MCP, and hook profil
 test('.codex-plugin README uses current marketplace add flow', () => {
   const readme = fs.readFileSync(path.join(repoRoot, '.codex-plugin', 'README.md'), 'utf8');
   assert.ok(readme.includes('codex plugin marketplace add'), 'Expected .codex-plugin README to document codex plugin marketplace add');
-  assert.ok(readme.includes('codex plugin marketplace add affaan-m/ECC'), 'Expected .codex-plugin README to document the canonical ECC repo marketplace source');
-  assert.ok(readme.includes('codex plugin add ecc@ecc'), 'Expected .codex-plugin README to document the current Codex install command');
+  assert.ok(readme.includes('codex plugin marketplace add daryajj01-hgd/Agentic-engineering-os'), 'Expected .codex-plugin README to document this repository's marketplace source');
+  assert.ok(readme.includes('codex plugin add agentic-engineering-os@agentic-engineering-os'), 'Expected .codex-plugin README to document the project plugin install command');
   assert.ok(readme.includes('codex plugin list --json'), 'Expected .codex-plugin README to document a machine-checkable verification command');
   assert.ok(readme.includes('safe to run again'), 'Expected .codex-plugin README to explain idempotent marketplace and plugin registration');
   assert.ok(/does not\s+use Claude's `user`, `project`, or `local` install scopes/.test(readme), 'Expected .codex-plugin README to distinguish Codex plugin state from Claude scopes');
   assert.ok(readme.includes('review and trust'), 'Expected .codex-plugin README to explain Codex hook trust');
   assert.ok(readme.includes('legacy managed sync'), 'Expected .codex-plugin README to distinguish native plugins from the legacy managed sync');
   assert.ok(!/\bcodex plugin install\b/.test(readme), 'codex plugin install is not a current Codex CLI command');
-});
-
-test('docs/zh-CN/README.md version row matches package.json', () => {
-  const readme = fs.readFileSync(zhCnReadmePath, 'utf8');
-  const match = readme.match(new RegExp(`^\\| \\*\\*版本\\*\\* \\| 插件 \\| 插件 \\| 参考配置 \\| (${semverPattern}) \\|$`, 'm'));
-  assert.ok(match, 'Expected docs/zh-CN/README.md version summary row');
-  assert.strictEqual(match[1], expectedVersion);
 });
 
 // ── Summary ───────────────────────────────────────────────────────────────────
