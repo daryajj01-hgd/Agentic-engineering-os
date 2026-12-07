@@ -1,5 +1,5 @@
 /**
- * ECC Plugin Hooks for OpenCode (V2 plugin API, V1-compatible factory surface)
+ * Agentic Engineering OS plugin hooks for OpenCode (V2 plugin API, V1-compatible factory surface)
  *
  * Migrated from the OpenCode V1 plugin format for OpenCode 2.x.
  * V1 plugins default-exported an async function that returned a map of
@@ -7,7 +7,7 @@
  * an `id` and a `setup(ctx)` function, and hooks are registered on their
  * owning domain instead of being returned by key.
  *
- * ## Active Plugin: ECC v2.2.3
+ * ## Active Plugin: Agentic Engineering OS v2.2.3
  * (kept in sync with package.json — enforced by tests/plugin-manifest.test.js)
  *
  * This module intentionally exposes BOTH surfaces:
