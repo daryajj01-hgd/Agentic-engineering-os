@@ -38,6 +38,8 @@
       "Use the tdd-workflow skill to write tests before implementation.",
       "Use the security-review skill to scan for OWASP Top 10 vulnerabilities.",
       "Use the verification-loop skill to verify correctness before shipping changes."
-    ]
+    ],
+    "composerIcon": "./assets/ecc-icon.svg",
+    "logo": "./assets/ecc-icon.svg"
   }
 }
