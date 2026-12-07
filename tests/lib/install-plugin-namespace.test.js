@@ -58,8 +58,8 @@ function runTests() {
     assert.strictEqual(stripPluginNamespace('/ecc:plan "Add auth"'), '/plan "Add auth"');
   }));
 
-  record(test('leaves the plugin identifier ecc@ecc untouched', () => {
-    const input = '`/plugin install ecc@ecc` and `ecc@ecc`';
+  record(test('leaves the plugin identifier agentic-engineering-os@agentic-engineering-os untouched', () => {
+    const input = '`/plugin install agentic-engineering-os@agentic-engineering-os` and `agentic-engineering-os@agentic-engineering-os`';
     assert.strictEqual(stripPluginNamespace(input), input);
   }));
 
