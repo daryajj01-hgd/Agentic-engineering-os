@@ -1,59 +1,46 @@
 # Agentic Engineering OS
 
-**Agentic Engineering OS** is a toolkit for AI-assisted software development. It provides reusable agents, skills, commands, rules, hooks, workflows, and installation tools for multiple coding environments.
+**Agentic Engineering OS** is a toolkit for AI-assisted software engineering. It provides reusable agents, skills, commands, rules, hooks, workflows, and installation tools across supported coding environments.
+
+<p align="center">
+  <strong>Language:</strong>
+  <a href="README.md">English</a> |
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
 ## Catalog
 
-Access to 72 agents, 328 skills, and 99 commands is available in this repository.
+| Resource | Included |
+| --- | ---: |
+| Specialized agents | 72 |
+| Reusable skills | 328 |
+| Commands | 99 |
 
-```text
-|-- agents/ # 72 specialized subagents for delegation
-|-- commands/ # 99 maintained slash-command shims
-|-- skills/ # 328 reusable workflows loaded on demand
-```
+The repository includes configuration and adapters for Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode, Pi, Zed, Antigravity, Qoder, Grok Build, and additional environments. Native feature coverage varies by harness; consult each environment's guide before enabling integrations.
 
-| Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
-| --- | --- | --- | --- | --- |
-| Agents | PASS: 72 agents | Shared definitions | Shared definitions | 12 native adapters |
-| Commands | PASS: 99 commands | Shared definitions | Prompt-based | 31 native commands |
-| Skills | PASS: 328 skills | Shared definitions | 10 native skills | 37 native skills |
+## Quick start
 
-## What you get
+Requirements: Git, Node.js 20 or newer, and npm. Python 3.11 or newer is required only for Python utilities and tests.
 
-- Reusable agents and task-specific skills
-- Commands, rules, and context resources
-- Hooks and workflow automation
-- Integrations for supported coding assistants and editors
-- Installer, validation, audit, and developer tools
-
-The repository includes configuration for environments such as Claude Code, Codex, Cursor, Gemini, OpenCode, Pi, and Zed. Available features differ by environment; check the relevant configuration before enabling them.
-
-## Requirements
-
-- Git
-- Node.js 20 or newer (Node.js 22 is recommended)
-- npm
-- Python 3.11 or newer for Python utilities and Python tests
-- The coding environment you want to configure
-
-Some optional integrations require their own CLI, credentials, or runtime.
-
-## Install
-
-Clone the repository:
+Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/daryajj01-hgd/Agentic-engineering-os.git
 cd Agentic-engineering-os
-```
-
-Install the Node.js dependencies:
-
-```bash
 npm ci
 ```
 
-First inspect the installer options and available profiles:
+For Claude Code's native plugin flow:
+
+```bash
+claude plugin marketplace add daryajj01-hgd/Agentic-engineering-os
+claude plugin install agentic-engineering-os@agentic-engineering-os --scope user
+claude plugin list
+```
+
+The plugin exposes namespaced commands such as `/agentic-engineering-os:plan`. Plugin installation and the full file-based installer are separate modes. **After installing the plugin, do not run the full installer with `--profile full` on top of it.** Choose one installation mode for a given scope.
+
+For the guided file-based installer, first inspect the available targets and profiles:
 
 ```bash
 bash install.sh --help
@@ -61,25 +48,68 @@ node scripts/install-plan.js --list-profiles
 node scripts/install-plan.js --list-components
 ```
 
-Create a dry-run plan before making changes. Replace the example profile with one shown by `--list-profiles`:
-
-```bash
-node scripts/install-plan.js --profile PROFILE_NAME --target claude
-```
-
-When the plan looks correct, run the installer in dry-run mode for the selected target and profile:
+Generate and review a dry-run plan before applying it:
 
 ```bash
 bash install.sh --target claude --profile PROFILE_NAME --dry-run
 ```
 
-Review the output before applying changes. To perform the installation, run the same command without `--dry-run`:
+Replace `PROFILE_NAME` with a profile listed by the installer. Remove `--dry-run` only after reviewing the planned file operations. Other supported targets are listed by `bash install.sh --help`.
+
+## CLI runtime
+
+Some optional workflows, including unified memory, require the project CLI runtime on your `PATH`. From the cloned repository, install the local command links with:
 
 ```bash
-bash install.sh --target claude --profile PROFILE_NAME
+npm link
+agentic-engineering-os --help
+command -v agentic-engineering-os-memory-mcp
 ```
 
-The example above targets Claude Code. Use `bash install.sh --help` to see the supported targets and options for other environments. Do not apply a profile until you have reviewed the planned file operations.
+The memory MCP binary is optional and is only needed when configuring the corresponding MCP server. A plugin-only install does not automatically install the standalone CLI runtime.
+
+## Integrations and guides
+
+- [Codex navigation guide](docs/CODEX-NAVIGATION-GUIDE.md)
+- [Hermes setup](docs/HERMES-SETUP.md)
+- [Mistral Vibe guide](docs/MISTRAL-VIBE-GUIDE.md) — includes the focused command `install.sh --target mistral-vibe --skills tdd-workflow`
+- [Selective installation and profiles](docs/SELECTIVE-INSTALL-ARCHITECTURE.md)
+- [Command and agent map](docs/COMMAND-AGENT-MAP.md)
+- [Migration guide](docs/MIGRATION-1X-TO-2.0.md)
+- [Token optimization](docs/token-optimization.md)
+- [Release notes](docs/releases/2.2.0/release-notes.md)
+- [OpenCode setup](.opencode/README.md)
+- [Codex plugin setup](.codex-plugin/README.md)
+- [Pi setup](.pi/README.md)
+- [Kimi setup](.kimi/README.md)
+- [Kiro setup](.kiro/README.md)
+
+## GitHub Copilot
+
+The repository includes prompt files under `.github/prompts/`. Enable prompt-file discovery in `.vscode/settings.json` with:
+
+```json
+{
+  "chat.promptFiles": true
+}
+```
+
+Available prompt workflows include `/plan`, `/tdd`, and `/security-review`. See `.github/copilot-instructions.md` for the shared safety baseline.
+
+## MCP configuration
+
+Use `/mcp` for Claude Code runtime disables; Claude Code persists those choices in `~/.claude.json`.
+
+`AGENTIC_ENGINEERING_OS_DISABLED_MCPS` is an install/sync filter for generated MCP configuration, not a live Claude Code toggle. Do not use project `settings.json` to disable already-loaded runtime MCP servers.
+
+## Keeping installations safe
+
+- Review every dry-run plan before applying changes.
+- Back up existing configuration before installation.
+- Enable only integrations and hooks you understand and need.
+- Keep API keys, tokens, and other secrets outside version control.
+- Require explicit approval before external actions such as publishing, posting, or modifying third-party resources.
+- Re-run validation after changing configuration or updating the repository.
 
 ## Development and tests
 
@@ -90,14 +120,14 @@ npm test
 npm run lint
 ```
 
-Python checks require the project's development dependencies:
+Python checks require the development dependencies:
 
 ```bash
 python3 -m pip install -e ".[dev]"
 npm run test:python
 ```
 
-The automated workflow validates the Node.js toolchain on supported CI versions. A passing CI run does not guarantee every optional integration works on every operating system or editor.
+The automated workflow validates the Node.js toolchain on Node.js 20 and 22 and runs the Python checks. Passing CI does not certify every optional integration on every operating system or editor.
 
 ## Project structure
 
@@ -109,18 +139,11 @@ The automated workflow validates the Node.js toolchain on supported CI versions.
 | `contexts/` | Context resources |
 | `hooks/` | Hook implementations |
 | `rules/` | Engineering rules |
-| `skills/` | Reusable skills |
+| `skills/` | Reusable workflows |
 | `scripts/` | Installer and developer tooling |
+| `manifests/` | Selective-install catalogs and schemas |
 | `tests/` | Automated tests |
-
-## Keeping your installation safe
-
-- Review the dry-run plan before installing.
-- Back up existing configuration before applying changes.
-- Enable only integrations and hooks you understand and need.
-- Keep API keys and other secrets outside version control.
-- Re-run validation after changing configuration or updating the repository.
 
 ## License
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE) for the license text.
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
