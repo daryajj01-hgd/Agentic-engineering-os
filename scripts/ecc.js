@@ -13,11 +13,11 @@ const COMMANDS = {
   },
   welcome: {
     script: 'welcome.js',
-    description: 'Show the ECC welcome artwork and community links',
+    description: 'Show the Agentic Engineering OS welcome artwork and community links',
   },
   install: {
     script: 'install-apply.js',
-    description: 'Install ECC content, including the guided multi-harness wizard',
+    description: 'Install Agentic Engineering OS components, including the guided multi-harness wizard',
   },
   plan: {
     script: 'install-plan.js',
@@ -29,7 +29,7 @@ const COMMANDS = {
   },
   consult: {
     script: 'consult.js',
-    description: 'Recommend ECC components and profiles from a natural language query',
+    description: 'Recommend project components and profiles from a natural language query',
   },
   profile: {
     script: 'profile.js',
@@ -37,7 +37,7 @@ const COMMANDS = {
   },
   'control-pane': {
     script: 'control-pane.js',
-    description: 'Run the local ECC2 operator control pane',
+    description: 'Run the local operator control pane',
   },
   ito: {
     script: 'ito.js',
@@ -61,7 +61,7 @@ const COMMANDS = {
   },
   doctor: {
     script: 'doctor.js',
-    description: 'Diagnose missing or drifted ECC-managed files',
+    description: 'Diagnose missing or drifted project-managed files',
   },
   feedback: {
     script: 'feedback.js',
@@ -69,15 +69,15 @@ const COMMANDS = {
   },
   repair: {
     script: 'repair.js',
-    description: 'Restore drifted or missing ECC-managed files',
+    description: 'Restore drifted or missing project-managed files',
   },
   'auto-update': {
     script: 'auto-update.js',
-    description: 'Pull latest ECC changes and reinstall the current managed targets',
+    description: 'Pull latest project changes and reinstall the current managed targets',
   },
   status: {
     script: 'status.js',
-    description: 'Query the ECC SQLite state store status summary',
+    description: 'Query the project SQLite state store status summary',
   },
   'platform-audit': {
     script: 'platform-audit.js',
@@ -89,7 +89,7 @@ const COMMANDS = {
   },
   sessions: {
     script: 'sessions-cli.js',
-    description: 'List or inspect ECC sessions from the SQLite state store',
+    description: 'List or inspect project sessions from the SQLite state store',
   },
   'work-items': {
     script: 'work-items.js',
@@ -97,7 +97,7 @@ const COMMANDS = {
   },
   'session-inspect': {
     script: 'session-inspect.js',
-    description: 'Emit canonical ECC session snapshots from dmux or Claude history targets',
+    description: 'Emit canonical session snapshots from dmux or Claude history targets',
   },
   'loop-status': {
     script: 'loop-status.js',
@@ -105,7 +105,7 @@ const COMMANDS = {
   },
   uninstall: {
     script: 'uninstall.js',
-    description: 'Remove ECC-managed files recorded in install-state',
+    description: 'Remove project-managed files recorded in install-state',
   },
 };
 
@@ -138,20 +138,20 @@ const PRIMARY_COMMANDS = [
 
 function showHelp(exitCode = 0) {
   process.stdout.write(`
-ECC selective-install CLI
+Agentic Engineering OS CLI
 
 Usage:
-  ecc <command> [args...]
-  ecc [install args...]
-  ecc --dry-run <command> [args...]
+  agentic-engineering-os <command> [args...]
+  agentic-engineering-os [install args...]
+  agentic-engineering-os --dry-run <command> [args...]
 
 Commands:
 ${PRIMARY_COMMANDS.map(command => `  ${command.padEnd(15)} ${COMMANDS[command].description}`).join('\n')}
 
 Compatibility:
   ecc-install        Legacy install entrypoint retained for existing flows
-  ecc [args...]      Without a command, args are routed to "install"
-  ecc help <command> Show help for a specific command
+  ecc [args...]      Legacy command alias; args are routed to "install"
+  agentic-engineering-os help <command> Show help for a specific command
 
 Global Flags:
   --dry-run          Preview actions without executing (sets ECC_DRY_RUN=1)
@@ -160,49 +160,49 @@ Compute:
   ${getComputeSponsorCopy()}
 
 Examples:
-  ecc setup
-  ecc setup --mode claude-plugin --scope user --hooks standard --yes
-  ecc welcome
-  ecc install --guided
-  ecc install --guided --harness claude --harness codex --harness kimi
-  ecc typescript
-  ecc install --profile developer --target claude
-  ecc plan --profile core --target cursor
-  ecc catalog profiles
-  ecc catalog components --family language
-  ecc catalog show framework:nextjs
-  ecc consult "security reviews"
-  ecc profile preview lean@1 --target codex --selection auto --json
-  ecc control-pane --port 8765
-  ecc ito login [--no-browser]
-  ecc ito logout
-  ecc ito auth
-  ecc ito find --gpu h200 --count 8 --nodes 1 --gpus-per-node 8 --days 30 --storage-tb 1 --start-window 2099-08-15 --max-rate 3.00 --form-factor bare_metal --contract-type reservation --fabric infiniband --region us-east-1
-  ecc ito status --json
-  ecc nasiko status --json
-  ecc nasiko install --version v0.1.0 --dry-run --json
-  ecc nasiko install --version v0.1.0 --yes --json
-  ecc ito evals --cluster clu_prod_example --live-sixtytwo --nodes gpu-01,gpu-02 --config-dir /absolute/path/to/qualification-config
-  ecc memory init
-  ecc memory handoff --from codex --target claude --title "Continue migration" --stdin
-  ecc memory search "migration blockers" --target-harness hermes
-  ecc list-installed --json
-  ecc doctor --target cursor
-  ecc feedback
-  ecc repair --dry-run
-  ecc auto-update --dry-run
-  ecc status --json
-  ecc status --exit-code
-  ecc status --markdown --write status.md
-  ecc platform-audit --json --allow-untracked docs/drafts/
-  ecc security-ioc-scan --home
-  ecc sessions
-  ecc sessions session-active --json
-  ecc work-items upsert linear-ecc-20 --source linear --source-id ECC-20 --title "Review control-plane contract" --status blocked
-  ecc work-items sync-github --repo affaan-m/ECC
-  ecc session-inspect claude:latest
-  ecc loop-status --json
-  ecc uninstall --target antigravity --dry-run
+  agentic-engineering-os setup
+  agentic-engineering-os setup --mode claude-plugin --scope user --hooks standard --yes
+  agentic-engineering-os welcome
+  agentic-engineering-os install --guided
+  agentic-engineering-os install --guided --harness claude --harness codex --harness kimi
+  agentic-engineering-os typescript
+  agentic-engineering-os install --profile developer --target claude
+  agentic-engineering-os plan --profile core --target cursor
+  agentic-engineering-os catalog profiles
+  agentic-engineering-os catalog components --family language
+  agentic-engineering-os catalog show framework:nextjs
+  agentic-engineering-os consult "security reviews"
+  agentic-engineering-os profile preview lean@1 --target codex --selection auto --json
+  agentic-engineering-os control-pane --port 8765
+  agentic-engineering-os ito login [--no-browser]
+  agentic-engineering-os ito logout
+  agentic-engineering-os ito auth
+  agentic-engineering-os ito find --gpu h200 --count 8 --nodes 1 --gpus-per-node 8 --days 30 --storage-tb 1 --start-window 2099-08-15 --max-rate 3.00 --form-factor bare_metal --contract-type reservation --fabric infiniband --region us-east-1
+  agentic-engineering-os ito status --json
+  agentic-engineering-os nasiko status --json
+  agentic-engineering-os nasiko install --version v0.1.0 --dry-run --json
+  agentic-engineering-os nasiko install --version v0.1.0 --yes --json
+  agentic-engineering-os ito evals --cluster clu_prod_example --live-sixtytwo --nodes gpu-01,gpu-02 --config-dir /absolute/path/to/qualification-config
+  agentic-engineering-os memory init
+  agentic-engineering-os memory handoff --from codex --target claude --title "Continue migration" --stdin
+  agentic-engineering-os memory search "migration blockers" --target-harness hermes
+  agentic-engineering-os list-installed --json
+  agentic-engineering-os doctor --target cursor
+  agentic-engineering-os feedback
+  agentic-engineering-os repair --dry-run
+  agentic-engineering-os auto-update --dry-run
+  agentic-engineering-os status --json
+  agentic-engineering-os status --exit-code
+  agentic-engineering-os status --markdown --write status.md
+  agentic-engineering-os platform-audit --json --allow-untracked docs/drafts/
+  agentic-engineering-os security-ioc-scan --home
+  agentic-engineering-os sessions
+  agentic-engineering-os sessions session-active --json
+  agentic-engineering-os work-items upsert sample-task-20 --source linear --source-id TASK-20 --title "Review control-plane contract" --status blocked
+  agentic-engineering-os work-items sync-github --repo daryajj01-hgd/Agentic-engineering-os
+  agentic-engineering-os session-inspect claude:latest
+  agentic-engineering-os loop-status --json
+  agentic-engineering-os uninstall --target antigravity --dry-run
 `);
 
   process.exit(exitCode);
