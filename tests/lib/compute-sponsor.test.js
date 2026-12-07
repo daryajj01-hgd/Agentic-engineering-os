@@ -42,9 +42,9 @@ test('the copy keeps the sponsorship link passive', () => {
   assert.match(copy, /does not invoke an RFQ, reserve capacity, provision compute, or configure serving/);
 });
 
-test('the copy keeps the ecc ito find bridge separate, opt-in, and non-reserving', () => {
+test('the copy keeps the agentic-engineering-os ito find bridge separate, opt-in, and non-reserving', () => {
   const copy = getComputeSponsorCopy();
-  assert.match(copy, /Separately, the opt-in "ecc ito find" bridge/);
+  assert.match(copy, /Separately, the opt-in "agentic-engineering-os ito find" bridge/);
   assert.match(copy, /explicitly configured canonical Itô CLI/);
   assert.match(copy, /submits a live authenticated RFQ; it does not reserve capacity\./);
 });
