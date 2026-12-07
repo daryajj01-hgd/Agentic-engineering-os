@@ -1,14 +1,10 @@
 {
-  "name": "ecc",
-  "displayName": "ECC",
+  "name": "agentic-engineering-os",
+  "displayName": "Agentic Engineering OS",
   "version": "2.2.3",
-  "description": "Harness-native engineering workflows for Qoder: canonical skills and agents, legacy command shims, a reviewed SessionStart hook, and optional MCP tooling.",
-  "author": {
-    "name": "Affaan Mustafa",
-    "url": "https://x.com/affaanmustafa"
-  },
-  "homepage": "https://ecc.tools",
-  "repository": "https://github.com/affaan-m/ECC",
+  "description": "Agentic Engineering OS toolkit for Qoder: reusable skills, engineering workflows, and automation.",
+  "homepage": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
+  "repository": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
   "license": "MIT",
   "keywords": [
     "qoder",
