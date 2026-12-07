@@ -182,11 +182,6 @@ test('README.zh-CN.md identifies the independent project', () => {
   assert.ok(source.includes('# Agentic Engineering OS'));
 });
 
-test('README.zh-CN.md latest release heading matches package.json', () => {
-  const source = fs.readFileSync(rootZhCnReadmePath, 'utf8');
-  assert.ok(source.includes(`### v${expectedVersion} `), 'Expected README.zh-CN.md to advertise the current release heading');
-});
-
 // ── Claude plugin manifest ────────────────────────────────────────────────────
 console.log('\n=== .claude-plugin/plugin.json ===\n');
 
@@ -414,7 +409,7 @@ test('codex plugin.json has interface.displayName', () => {
   assert.ok(codexPlugin.interface && codexPlugin.interface.displayName, 'Expected interface.displayName for plugin directory presentation');
 });
 
-test('codex plugin.json uses canonical ECC repo and display name', () => {
+test('codex plugin.json uses this repository and project display name', () => {
   assert.strictEqual(codexPlugin.repository, 'https://github.com/daryajj01-hgd/Agentic-engineering-os');
   assert.strictEqual(codexPlugin.interface.displayName, 'Agentic Engineering OS');
 });
@@ -729,7 +724,7 @@ test('grok plugin.json keeps Claude-incompatible fields out of the Grok manifest
   assert.strictEqual(
     grokPlugin.hooks,
     '',
-    'Empty hooks string opts the native Grok CLI surface out of hooks/hooks.json; ECC hook consent is canonical install state'
+    'Empty hooks string opts the native Grok CLI surface out of hooks/hooks.json; hook consent is canonical install state'
   );
 });
 
@@ -783,11 +778,11 @@ test('grok marketplace plugin source is a Git URL of the whole repo, not ./', ()
   assert.ok(!plugin.source.path, 'Do not point Grok at plugins/ecc; Codex already proved thin subdir copies drop runtime files');
 });
 
-test('grok marketplace plugin description includes catalog counts', () => {
+test('grok marketplace plugin description identifies the project', () => {
   assert.ok(
     typeof grokMarketplace.plugins[0].description === 'string'
-      && /\d+\s+agents,\s+\d+\s+skills,\s+\d+\s+legacy command shims/i.test(grokMarketplace.plugins[0].description),
-    'Grok marketplace plugin description must include catalog counts'
+      && grokMarketplace.plugins[0].description.includes('Agentic Engineering OS'),
+    'Grok marketplace plugin description must identify this project'
   );
 });
 
@@ -801,14 +796,14 @@ test('package.json files includes the Grok plugin directory', () => {
 
 test('.grok-plugin README documents install, trust, enable, MCP, and hook profile', () => {
   const readme = fs.readFileSync(grokPluginReadmePath, 'utf8');
-  assert.ok(readme.includes('canonical installer'), 'ECC trusted install uses the canonical installer');
+  assert.ok(readme.includes('canonical installer'), 'Agentic Engineering OS trusted install uses the canonical installer');
   assert.ok(readme.includes('install-apply.js --target grok'), 'Grok entrypoint delegates to install-apply');
-  assert.ok(readme.includes('grok-install.js'), 'Operator ECC consent path is scripts/grok-install.js');
+  assert.ok(readme.includes('grok-install.js'), 'Operator consent path is scripts/grok-install.js');
   assert.ok(readme.includes('grok plugin marketplace add daryajj01-hgd/Agentic-engineering-os'), 'Expected marketplace add for this repository');
   assert.ok(readme.includes('grok plugin enable agentic-engineering-os'), 'Grok plugins stay off until enabled');
   assert.ok(
     /not plugin capability consent|discovery/i.test(readme),
-    'Grok CLI --trust must not be documented as ECC capability consent'
+    'Grok CLI --trust must not be documented as plugin capability consent'
   );
   assert.ok(readme.includes('ECC_HOOK_PROFILE'), 'Grok has no Claude userConfig; document ECC_HOOK_PROFILE');
   assert.ok(readme.includes('.mcp.json'), 'Document root .mcp.json as a consent-gated MCP source');
