@@ -10,7 +10,7 @@
     {
       "name": "agentic-engineering-os",
       "source": "./",
-      "description": "Reusable agents, skills, commands, hooks, rules, and installation profiles for AI-assisted software development.",
+      "description": "Agentic Engineering OS: 72 agents, 328 skills, and 99 commands for AI-assisted software development.",
       "version": "2.2.3",
       "homepage": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
       "repository": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
