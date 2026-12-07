@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "agentic-engineering-os",
-      "description": "Reusable skills, hooks, rules, selective install profiles, and engineering workflows for supported agent harnesses.",
+      "description": "Agentic Engineering OS provides reusable skills, hooks, rules, selective install profiles, and engineering workflows for supported agent harnesses.",
       "version": "2.2.3",
       "homepage": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
       "repository": "https://github.com/daryajj01-hgd/Agentic-engineering-os",
