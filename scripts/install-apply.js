@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Refactored ECC installer runtime.
+ * Agentic Engineering OS installer runtime.
  *
  * Keeps the legacy language-based install entrypoint intact while moving
  * target-specific mutation logic into testable Node code.
@@ -34,12 +34,12 @@ Usage: install.sh [--target <${LEGACY_INSTALL_TARGETS.join('|')}>] [--dry-run] [
        install.sh [--dry-run] [--json] --config <path>
 
 Targets:
-  claude       (default) - Install ECC into ~/.claude/ with managed rules under rules/ecc and flat skills under skills/
-  claude-project - Install ECC into ./.claude/ (per-project) with managed rules under rules/ecc and flat skills under skills/
+  claude       (default) - Install Agentic Engineering OS into ~/.claude/ with managed rules under rules/ecc and flat skills under skills/
+  claude-project - Install Agentic Engineering OS into ./.claude/ (per-project) with managed rules under rules/ecc and flat skills under skills/
   cursor       - Install rules, hooks, and bundled Cursor configs to ./.cursor/
   antigravity  - Install rules, workflows, skills, and agents to ./.agents/
   codex        - Install shared agents/config into ~/.codex/
-  copilot      - Install skills and agents into ./.github/ for GitHub Copilot CLI (ECC hooks not configured)
+  copilot      - Install skills and agents into ./.github/ for GitHub Copilot CLI (hooks are not configured)
   gemini       - Install project-local Gemini config into ./.gemini/
   opencode     - Install into OPENCODE_CONFIG_DIR, XDG_CONFIG_HOME/opencode, or ~/.config/opencode/
   codebuddy    - Install commands, agents, skills, and flattened rules into ./.codebuddy/
@@ -47,7 +47,7 @@ Targets:
   qwen         - Install commands, agents, skills, rules, and Qwen config into ~/.qwen/
   zed          - Install project settings, commands, agents, skills, and flattened rules into ./.zed/
   hermes       - Install shared rules/skills/commands into ~/.hermes/
-  kimi         - Install Kimi Code project instructions, skills, and MCP config into ./.kimi-code/ (ECC hooks not configured)
+  kimi         - Install Kimi Code project instructions, skills, and MCP config into ./.kimi-code/ (hooks are not configured)
   grok         - Install through the canonical plan/apply/receipt lifecycle into ~/.grok/plugins/ecc/
   openclaw     - Install shared rules/skills/commands into ~/.openclaw/
   adal         - Install shared rules/skills/commands into ./.adal/
