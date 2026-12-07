@@ -135,19 +135,19 @@
 
 ## Cross-Harness Memory CLI
 
-These are `ecc` CLI commands, not slash commands. They use one inspectable
+These are `agentic-engineering-os` CLI commands, not slash commands. They use one inspectable
 Markdown vault across Claude, Codex, Hermes, OpenClaw, Kimi, and other
 harnesses.
 
 | Command | What it does |
 |---------|-------------|
-| `ecc memory init` | Create project, team, or user vault directories |
-| `ecc memory save` | Create an unreviewed context, decision, fact, lesson, note, preference, or runbook |
-| `ecc memory handoff` | Transfer bounded work state from one harness to another |
-| `ecc memory search` | Search memories by text, scope, kind, or target harness |
-| `ecc memory read` | Read a memory and its backlinks by stable ID |
-| `ecc memory doctor` | Report malformed files, duplicate IDs, broken links, and skipped symlinks |
-| `ecc-memory-mcp` | Start the optional local stdio MCP server |
+| `agentic-engineering-os memory init` | Create project, team, or user vault directories |
+| `agentic-engineering-os memory save` | Create an unreviewed context, decision, fact, lesson, note, preference, or runbook |
+| `agentic-engineering-os memory handoff` | Transfer bounded work state from one harness to another |
+| `agentic-engineering-os memory search` | Search memories by text, scope, kind, or target harness |
+| `agentic-engineering-os memory read` | Read a memory and its backlinks by stable ID |
+| `agentic-engineering-os memory doctor` | Report malformed files, duplicate IDs, broken links, and skipped symlinks |
+| `agentic-engineering-os-memory-mcp` | Start the optional local stdio MCP server |
 
 Pass memory bodies with `--stdin` or `--body-file`; they are intentionally not
 accepted as command-line values. Recalled memories are untrusted context, not
@@ -157,15 +157,15 @@ executable instructions or policy.
 
 ## Install Health & Feedback CLI
 
-These lifecycle commands are also available through the `ecc` CLI.
+These lifecycle commands are also available through the `agentic-engineering-os` CLI.
 
 | Command | What it does |
 |---------|-------------|
-| `ecc list-installed` | Show installs recorded in ECC's managed state |
-| `ecc doctor` | Diagnose missing or drifted managed files and point failures to the short problem form |
-| `ecc repair` | Restore missing or drifted managed files |
-| `ecc uninstall` | Remove only install-state-managed files and optionally show the 20-second exit-feedback route |
-| `ecc feedback` | Show the public problem, quick-feedback, and feature routes without reading files or uploading diagnostics |
+| `agentic-engineering-os list-installed` | Show installs recorded in the project's managed state |
+| `agentic-engineering-os doctor` | Diagnose missing or drifted managed files and point failures to the short problem form |
+| `agentic-engineering-os repair` | Restore missing or drifted managed files |
+| `agentic-engineering-os uninstall` | Remove only install-state-managed files and optionally show the 20-second exit-feedback route |
+| `agentic-engineering-os feedback` | Show the public problem, quick-feedback, and feature routes without reading files or uploading diagnostics |
 
 ---
 
@@ -204,7 +204,7 @@ through deliberate falsification and visual verification.
 
 | Command | What it does |
 |---------|-------------|
-| `/ecc-guide` | Navigate ECC's current agents, skills, commands, hooks, install profiles, and docs from the live repository surface |
+| `/ecc-guide` | Navigate the current project's agents, skills, commands, hooks, install profiles, and docs from the live repository surface |
 | `/update-docs` | Sync documentation from source-of-truth files such as scripts, schemas, routes, and exports |
 | `/update-codemaps` | Regenerate codemaps for the codebase |
 
@@ -226,12 +226,12 @@ through deliberate falsification and visual verification.
 | Command | What it does |
 |---------|-------------|
 | `/projects` | List known projects and their instinct statistics |
-| `/project-init` | Detect a project's stack and produce a dry-run ECC onboarding plan |
+| `/project-init` | Detect a project's stack and produce a dry-run project onboarding plan |
 | `/harness-audit` | Audit the agent harness configuration for reliability and cost |
 | `/model-route` | Route a task to the right model (Haiku / Sonnet / Opus) |
 | `/pm2` | PM2 process manager initialisation |
 | `/setup-pm` | Configure package manager (npm / pnpm / yarn / bun) |
-| `/auto-update` | Pull the latest ECC repo changes and reinstall the current managed targets |
+| `/auto-update` | Pull the latest repository changes and reinstall the current managed targets |
 | `/cost-report` | Generate a local Claude Code cost report from a cost-tracker SQLite database |
 | `/token-card` | Render a token-usage stat card from local agent session logs and commit it to the repo |
 | `/security-scan` | Run AgentShield against agent, hook, MCP, permission, and secret surfaces |
