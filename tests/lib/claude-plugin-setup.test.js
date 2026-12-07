@@ -325,7 +325,7 @@ test('fresh installs support all Claude scopes while hook preferences stay user-
   }
 });
 
-test('same-scope repeat setup updates ECC and changes durable user hook preferences', () => {
+test('same-scope repeat setup updates the project plugin and changes durable user hook preferences', () => {
   withFixture({
     plugins: [installedPlugin('local')],
     marketplaces: [officialMarketplace('local')],
@@ -409,7 +409,7 @@ test('setup preserves an explicit attribution opt-in', () => {
     plugins: [installedPlugin('user')],
     marketplaces: [officialMarketplace('user')],
   }, fixture => {
-    // `attribution` wins over `includeCoAuthoredBy` in Claude Code, so ECC must not
+    // `attribution` wins over `includeCoAuthoredBy` in Claude Code, so the project must not
     // add a deprecated key that would silently lose to the user's own setting.
     fs.writeFileSync(fixture.settingsPath, `${JSON.stringify({
       attribution: { commit: 'Signed-off-by: Someone <someone@example.com>' },
@@ -460,7 +460,7 @@ test('legacy plugin inventory fails closed before marketplace or plugin mutation
   });
 });
 
-test('skills-directory ECC plugins fail closed before marketplace or plugin mutation', () => {
+test('skills-directory legacy plugins fail closed before marketplace or plugin mutation', () => {
   withFixture({
     plugins: [{
       id: 'ecc@skills-dir',
@@ -495,7 +495,7 @@ test('manual plugin layouts fail closed before provider mutation', () => {
   });
 });
 
-test('duplicate ECC plugin scopes fail closed before mutation', () => {
+test('duplicate project plugin scopes fail closed before mutation', () => {
   withFixture({
     plugins: [installedPlugin('user'), installedPlugin('project')],
   }, fixture => {
