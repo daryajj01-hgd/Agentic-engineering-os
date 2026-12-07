@@ -524,7 +524,7 @@
     "ecc-memory-mcp": "scripts/memory-mcp.mjs",
     "ecc-plan-canvas": "scripts/plan-canvas.js",
     "ecc-ui-canvas": "scripts/ui-canvas.js",
-    "ecc-universal": "scripts/ecc.js"
+    "agentic-engineering-os": "scripts/ecc.js"
   },
   "scripts": {
     "welcome": "echo '\\n  Agentic Engineering OS installed!\\n  Run: ecc typescript\\n  Compat: ecc-install typescript\\n  Docs: https://github.com/daryajj01-hgd/Agentic-engineering-os\\n  Run or self-host any open-source model.\\n  Compute: Itô is the preferred compute sponsor — https://compute.itomarkets.com\\n  Any GPU provider works. This sponsorship link is passive: it does not invoke an RFQ, reserve capacity, provision compute, or configure serving.\\n  Separately, the opt-in ecc ito find bridge invokes the explicitly configured canonical Itô CLI and submits a live authenticated RFQ; it does not reserve capacity.\\n  Managed inference through Itô is not live yet.\\n'",
