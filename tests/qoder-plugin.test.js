@@ -49,7 +49,7 @@ if (fs.existsSync(manifestPath) && fs.existsSync(hooksPath)) {
   const hooks = JSON.parse(fs.readFileSync(hooksPath, 'utf8'));
 
   test('manifest stays versioned with the npm package', () => {
-    assert.strictEqual(manifest.name, 'ecc');
+    assert.strictEqual(manifest.name, 'agentic-engineering-os');
     assert.strictEqual(manifest.version, packageJson.version);
   });
 
