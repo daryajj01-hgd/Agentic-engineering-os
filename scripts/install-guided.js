@@ -28,13 +28,13 @@ function showHelp(output = process.stdout) {
 Agentic Engineering OS guided multi-harness install
 
 Usage:
-  ecc install --guided
-  ecc install --guided --harness claude --harness codex --harness kimi [options]
+  agentic-engineering-os install --guided
+  agentic-engineering-os install --guided --harness claude --harness codex --harness kimi [options]
 
 Guided harnesses:
   claude  Native Claude Code plugin; choose user, project, or local scope and a hook profile.
   codex   Native Codex plugin and Codex-owned hook review/trust.
-  kimi    Managed project install under ./.kimi-code; ECC hooks are not configured.
+  kimi    Managed project install under ./.kimi-code; hooks are not configured.
 
 Options:
   --harness <id[,id...]>  Repeatable; accepts Claude, Codex, Kimi, or all
@@ -48,7 +48,7 @@ Options:
   --json                  Emit machine-readable output
   --help, -h              Show this help
 
-Advanced managed adapters remain available through explicit ecc install --target commands:
+Advanced managed adapters remain available through explicit agentic-engineering-os install --target commands:
   ${ADVANCED_HARNESSES}
 
 This command configures Agentic Engineering OS. It does not install or authenticate provider CLIs.
@@ -164,7 +164,7 @@ async function collectInteractiveOptions(options, dependencies = {}) {
   const includesClaude = normalizedHarnesses.includes('claude');
   const includesKimi = normalizedHarnesses.includes('kimi');
   const claudeScope = includesClaude && !options.claudeScope
-    ? await askChoice(terminal, output, 'Where should Claude enable ecc@ecc?', [...VALID_CLAUDE_SCOPES], 'user')
+    ? await askChoice(terminal, output, 'Where should Claude enable the project plugin?', [...VALID_CLAUDE_SCOPES], 'user')
     : options.claudeScope;
   const claudeHooks = includesClaude && !options.claudeHooks
     ? await askChoice(terminal, output, 'How should hooks run in Claude?', [...VALID_CLAUDE_HOOKS], 'standard')
@@ -212,7 +212,7 @@ function printPlan(plan, output) {
     output.write(`${harness.label.padEnd(13)} ${entry.channel.padEnd(17)} ${harness.destination}\n`);
   }
   if (plan.request.harnesses.includes('kimi')) {
-    output.write('\nKimi note: ECC hooks are not configured; model, provider, and authentication settings are unchanged.\n');
+    output.write('\nKimi note: hooks are not configured; model, provider, and authentication settings are unchanged.\n');
   }
   if (plan.request.harnesses.includes('claude') && plan.request.claudeHooks && plan.request.claudeHooks !== 'off') {
     output.write(
