@@ -42,7 +42,8 @@ def status_error(
     provider_class: type[LLMProvider], status: int, message: str,
 ) -> anthropic.APIStatusError | openai.APIStatusError:
     sdk = anthropic if provider_class is ClaudeProvider else openai
-    response: Any = SimpleNamespace(status_code=status, request=SimpleNamespace(), headers={})
+    request = SimpleNamespace(headers={})
+    response: Any = SimpleNamespace(status_code=status, request=request, headers={})
     return sdk.APIStatusError(message, response=response, body={})
 
 
