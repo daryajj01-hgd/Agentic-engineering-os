@@ -4,6 +4,7 @@ from typing import Any, NoReturn, TypeVar
 import anthropic
 import openai
 import pytest
+import httpx
 
 from llm.core.interface import (
     AuthenticationError,
@@ -42,8 +43,8 @@ def status_error(
     provider_class: type[LLMProvider], status: int, message: str,
 ) -> anthropic.APIStatusError | openai.APIStatusError:
     sdk = anthropic if provider_class is ClaudeProvider else openai
-    request = SimpleNamespace(headers={})
-    response: Any = SimpleNamespace(status_code=status, request=request, headers={})
+    request = httpx.Request("GET", "https://example.test")
+    response: Any = httpx.Response(status_code=status, request=request)
     return sdk.APIStatusError(message, response=response, body={})
 
 
