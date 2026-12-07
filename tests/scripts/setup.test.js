@@ -171,7 +171,7 @@ function hasMutation(fixture) {
   ));
 }
 
-const SETUP_SPINNER_PATTERN = /[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]\s+Applying ECC setup/;
+const SETUP_SPINNER_PATTERN = /[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]\s+Applying Agentic Engineering OS setup/;
 
 function assertNoSetupSpinner(output) {
   assert.doesNotMatch(output, SETUP_SPINNER_PATTERN);
@@ -191,7 +191,7 @@ function assertSetupSpinnerLifecycle(output, outcomePattern) {
     .replace(/\r/g, '');
   assert.match(
     visibleOutput,
-    /\[y\/N\] (?:y|yes)\n[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]\s+Applying ECC setup/,
+    /\[y\/N\] (?:y|yes)\n[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]\s+Applying Agentic Engineering OS setup/,
     'setup spinner should be the first visible status after confirmation'
   );
 
@@ -207,7 +207,7 @@ function withFixture(state, fn) {
   }
 }
 
-console.log('\n=== ECC setup CLI tests ===\n');
+console.log('\n=== Agentic Engineering OS setup CLI tests ===\n');
 
 test('fresh non-interactive plugin setup requires an explicit scope', () => {
   withFixture({}, fixture => {
@@ -224,11 +224,11 @@ test('fresh non-interactive plugin setup requires an explicit scope', () => {
 
 test('an existing install without --scope updates its detected scope', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'project', enabled: true, version: '1.9.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'project', enabled: true, version: '1.9.0' }],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'project',
     }],
   }, fixture => {
@@ -245,7 +245,7 @@ test('an existing install without --scope updates its detected scope', () => {
     assertNoSetupSpinner(`${result.stdout}${result.stderr}`);
     assert.ok(readCalls(fixture).some(argv => (
       JSON.stringify(argv) === JSON.stringify([
-        'plugin', 'update', 'ecc@ecc', '--scope', 'project',
+        'plugin', 'update', 'agentic-engineering-os@agentic-engineering-os', '--scope', 'project',
       ])
     )));
   });
@@ -376,7 +376,7 @@ test('dry-run isolates pre-existing Claude backups and symlinked project setting
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(backupPath, 'original-backup\n');
     fs.writeFileSync(statePath, '{"original":true}\n');
-    fs.writeFileSync(settingsTarget, '{"enabledPlugins":{"ecc@ecc":true}}\n');
+    fs.writeFileSync(settingsTarget, '{"enabledPlugins":{"agentic-engineering-os@agentic-engineering-os":true}}\n');
     fs.symlinkSync(settingsTarget, settingsPath, 'file');
 
     const result = runSetup(fixture, [
@@ -399,7 +399,7 @@ test('dry-run isolates pre-existing Claude backups and symlinked project setting
     assert.strictEqual(fs.readFileSync(statePath, 'utf8'), '{"original":true}\n');
     assert.strictEqual(
       fs.readFileSync(settingsTarget, 'utf8'),
-      '{"enabledPlugins":{"ecc@ecc":true}}\n'
+      '{"enabledPlugins":{"agentic-engineering-os@agentic-engineering-os":true}}\n'
     );
     assert.strictEqual(fs.lstatSync(settingsPath).isSymbolicLink(), true);
     assert.strictEqual(
@@ -432,11 +432,11 @@ test('missing Git fails with an actionable prerequisite during dry-run', () => {
 
 test('setup automatically migrates an existing install to the selected scope and hooks', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'local', enabled: true, version: '1.9.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'local', enabled: true, version: '1.9.0' }],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'local',
     }],
   }, fixture => {
@@ -455,16 +455,16 @@ test('setup automatically migrates an existing install to the selected scope and
     assert.strictEqual(payload.hooks, 'minimal');
     const calls = readCalls(fixture);
     assert.ok(calls.some(argv => (
-      argv.join(' ') === 'plugin install ecc@ecc --scope user'
+      argv.join(' ') === 'plugin install agentic-engineering-os@agentic-engineering-os --scope user'
     )));
     assert.ok(calls.every(argv => !argv.includes('--config')));
     assert.ok(calls.some(argv => (
-      argv.join(' ') === 'plugin uninstall ecc@ecc --scope local --keep-data'
+      argv.join(' ') === 'plugin uninstall agentic-engineering-os@agentic-engineering-os --scope local --keep-data'
     )));
     assert.ok(!calls.flat().includes('--prune'));
     const state = JSON.parse(fs.readFileSync(fixture.statePath, 'utf8'));
     assert.deepStrictEqual(state.plugins, [{
-      id: 'ecc@ecc',
+      id: 'agentic-engineering-os@agentic-engineering-os',
       scope: 'user',
       enabled: true,
       version: '2.0.0',
@@ -472,21 +472,21 @@ test('setup automatically migrates an existing install to the selected scope and
     const settings = JSON.parse(
       fs.readFileSync(path.join(fixture.configDir, 'settings.json'), 'utf8')
     );
-    assert.strictEqual(settings.pluginConfigs['ecc@ecc'].options.hooks_enabled, true);
-    assert.strictEqual(settings.pluginConfigs['ecc@ecc'].options.hook_profile, 'minimal');
+    assert.strictEqual(settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options.hooks_enabled, true);
+    assert.strictEqual(settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options.hook_profile, 'minimal');
   });
 });
 
 test('setup resumes a safe two-scope migration without requiring --move-scope', () => {
   withFixture({
     plugins: [
-      { id: 'ecc@ecc', scope: 'local', enabled: true, version: '1.9.0' },
-      { id: 'ecc@ecc', scope: 'user', enabled: true, version: '2.0.0' },
+      { id: 'agentic-engineering-os@agentic-engineering-os', scope: 'local', enabled: true, version: '1.9.0' },
+      { id: 'agentic-engineering-os@agentic-engineering-os', scope: 'user', enabled: true, version: '2.0.0' },
     ],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'user',
     }],
   }, fixture => {
@@ -503,7 +503,7 @@ test('setup resumes a safe two-scope migration without requiring --move-scope', 
     assert.strictEqual(payload.sourceScope, 'local');
     assert.strictEqual(payload.scope, 'user');
     assert.ok(readCalls(fixture).some(argv => (
-      argv.join(' ') === 'plugin uninstall ecc@ecc --scope local --keep-data'
+      argv.join(' ') === 'plugin uninstall agentic-engineering-os@agentic-engineering-os --scope local --keep-data'
     )));
   });
 });
@@ -516,13 +516,13 @@ test('all interrupted migration and hook combinations resume without reinstallin
       for (const hookMode of hooks) {
         withFixture({
           plugins: [
-            { id: 'ecc@ecc', scope: sourceScope, enabled: true, version: '1.9.0' },
-            { id: 'ecc@ecc', scope: destinationScope, enabled: true, version: '2.0.0' },
+            { id: 'agentic-engineering-os@agentic-engineering-os', scope: sourceScope, enabled: true, version: '1.9.0' },
+            { id: 'agentic-engineering-os@agentic-engineering-os', scope: destinationScope, enabled: true, version: '2.0.0' },
           ],
           marketplaces: [{
-            name: 'ecc',
+            name: 'agentic-engineering-os',
             source: 'github',
-            repo: 'affaan-m/ECC',
+            repo: 'daryajj01-hgd/Agentic-engineering-os',
             scope: destinationScope,
           }],
         }, fixture => {
@@ -543,11 +543,11 @@ test('all interrupted migration and hook combinations resume without reinstallin
           const calls = readCalls(fixture);
           assert.ok(!calls.some(argv => argv[1] === 'install'));
           assert.ok(calls.some(argv => (
-            argv.join(' ') === `plugin uninstall ecc@ecc --scope ${sourceScope} --keep-data`
+            argv.join(' ') === `plugin uninstall agentic-engineering-os@agentic-engineering-os --scope ${sourceScope} --keep-data`
           )));
           const state = JSON.parse(fs.readFileSync(fixture.statePath, 'utf8'));
           assert.deepStrictEqual(state.plugins, [{
-            id: 'ecc@ecc',
+            id: 'agentic-engineering-os@agentic-engineering-os',
             scope: destinationScope,
             enabled: true,
             version: '2.0.0',
@@ -555,7 +555,7 @@ test('all interrupted migration and hook combinations resume without reinstallin
           const settings = JSON.parse(
             fs.readFileSync(path.join(fixture.configDir, 'settings.json'), 'utf8')
           );
-          const stored = settings.pluginConfigs['ecc@ecc'].options;
+          const stored = settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options;
           assert.strictEqual(stored.hooks_enabled, hookMode !== 'off');
           assert.strictEqual(
             stored.hook_profile,
@@ -569,7 +569,7 @@ test('all interrupted migration and hook combinations resume without reinstallin
 
 test('--move-scope remains explicit about its destination', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'user', enabled: true, version: '1.9.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'user', enabled: true, version: '1.9.0' }],
   }, fixture => {
     const result = runSetup(fixture, [
       '--mode', 'claude-plugin',
@@ -585,7 +585,7 @@ test('--move-scope remains explicit about its destination', () => {
 
 test('destination-only --move-scope is an idempotent first call', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'local', enabled: true, version: '2.0.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'local', enabled: true, version: '2.0.0' }],
   }, fixture => {
     const result = runSetup(fixture, [
       '--mode', 'claude-plugin',
@@ -604,7 +604,7 @@ test('destination-only --move-scope is an idempotent first call', () => {
 
 test('destination-only --move-scope applies explicit hook preferences', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'local', enabled: true, version: '2.0.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'local', enabled: true, version: '2.0.0' }],
   }, fixture => {
     const result = runSetup(fixture, [
       '--mode', 'claude-plugin',
@@ -621,18 +621,18 @@ test('destination-only --move-scope applies explicit hook preferences', () => {
     const settings = JSON.parse(
       fs.readFileSync(path.join(fixture.configDir, 'settings.json'), 'utf8')
     );
-    assert.strictEqual(settings.pluginConfigs['ecc@ecc'].options.hooks_enabled, true);
-    assert.strictEqual(settings.pluginConfigs['ecc@ecc'].options.hook_profile, 'strict');
+    assert.strictEqual(settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options.hooks_enabled, true);
+    assert.strictEqual(settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options.hook_profile, 'strict');
   });
 });
 
 test('migration dry-run JSON exposes ordered actions without mutation', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'user', enabled: true, version: '1.9.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'user', enabled: true, version: '1.9.0' }],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'user',
     }],
   }, fixture => {
@@ -649,7 +649,7 @@ test('migration dry-run JSON exposes ordered actions without mutation', () => {
     assert.deepStrictEqual(payload.plannedActions.slice(-4), [
       ['plugin', 'list', '--json'],
       ['plugin', 'list', '--json'],
-      ['plugin', 'uninstall', 'ecc@ecc', '--scope', 'user', '--keep-data'],
+      ['plugin', 'uninstall', 'agentic-engineering-os@agentic-engineering-os', '--scope', 'user', '--keep-data'],
       ['plugin', 'list', '--json'],
     ]);
     assert.strictEqual(hasMutation(fixture), false);
@@ -658,15 +658,15 @@ test('migration dry-run JSON exposes ordered actions without mutation', () => {
 
 test('migration JSON failures retain phase, scopes, and exact recovery', () => {
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'user', enabled: true, version: '1.9.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'user', enabled: true, version: '1.9.0' }],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'user',
     }],
     failures: [{
-      argv: ['plugin', 'uninstall', 'ecc@ecc', '--scope', 'user', '--keep-data'],
+      argv: ['plugin', 'uninstall', 'agentic-engineering-os@agentic-engineering-os', '--scope', 'user', '--keep-data'],
       status: 9,
       stderr: 'uninstall failed',
       times: 1,
@@ -686,8 +686,8 @@ test('migration JSON failures retain phase, scopes, and exact recovery', () => {
     assert.deepStrictEqual([...payload.error.observedScopes].sort(), ['project', 'user']);
     assert.deepStrictEqual(payload.error.recovery, [
       'claude plugin list --json',
-      'claude plugin uninstall ecc@ecc --scope user --keep-data',
-      'ecc setup --mode claude-plugin --scope project --move-scope --yes',
+      'claude plugin uninstall agentic-engineering-os@agentic-engineering-os --scope user --keep-data',
+      'agentic-engineering-os setup --mode claude-plugin --scope project --move-scope --yes',
     ]);
   });
 });
@@ -723,7 +723,7 @@ test('ecc setup preserves a real terminal for the interactive wizard', () => {
     const result = runInteractiveEccSetup(fixture);
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
     assert.ifError(result.error);
-    assert.match(result.stdout, /Where should Claude enable ecc@ecc\?/);
+    assert.match(result.stdout, /Where should Claude enable agentic-engineering-os@agentic-engineering-os\?/);
     assert.match(result.stdout, /How should ECC hooks run\?/);
     assert.doesNotMatch(result.stdout, /Interactive setup requires a terminal/);
     assertNoSetupSpinner(`${result.stdout}${result.stderr}`);
@@ -742,7 +742,7 @@ test('confirmed interactive apply starts immediately and clears the spinner on s
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
     assertSetupSpinnerLifecycle(
       `${result.stdout}${result.stderr}`,
-      /ECC installed ecc@ecc at project scope/
+      /Agentic Engineering OS installed agentic-engineering-os@agentic-engineering-os at project scope/
     );
   });
 });
@@ -754,7 +754,7 @@ test('confirmed interactive apply clears and stops the spinner when apply throws
     failures: [{
       argv: [
         'plugin', 'marketplace', 'add',
-        'https://github.com/affaan-m/ECC',
+        'https://github.com/daryajj01-hgd/Agentic-engineering-os',
         '--scope', 'user',
       ],
       status: 8,
@@ -789,12 +789,12 @@ test('all interactive scope and hook choices install and persist the selected co
         });
         assert.ifError(result.error);
         assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
-        assert.match(result.stdout, new RegExp(`ECC installed ecc@ecc at ${scope} scope`));
+        assert.match(result.stdout, new RegExp(`Agentic Engineering OS installed agentic-engineering-os@agentic-engineering-os at ${scope} scope`));
         assert.match(result.stdout, new RegExp(`Hook preference: ${hookMode}`));
 
         const state = JSON.parse(fs.readFileSync(fixture.statePath, 'utf8'));
         assert.deepStrictEqual(state.plugins, [{
-          id: 'ecc@ecc',
+          id: 'agentic-engineering-os@agentic-engineering-os',
           scope,
           enabled: true,
           version: '2.0.0',
@@ -802,7 +802,7 @@ test('all interactive scope and hook choices install and persist the selected co
         const settings = JSON.parse(
           fs.readFileSync(path.join(fixture.configDir, 'settings.json'), 'utf8')
         );
-        const stored = settings.pluginConfigs['ecc@ecc'].options;
+        const stored = settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options;
         assert.strictEqual(stored.hooks_enabled, hookMode !== 'off');
         assert.strictEqual(stored.hook_profile, hookMode === 'off' ? 'standard' : hookMode);
       });
@@ -819,11 +819,11 @@ test('all interactive choices from an existing install update or migrate to the 
     for (const [selectedIndex, selectedScope] of scopes.entries()) {
       for (const [hookIndex, hookMode] of hooks.entries()) {
         withFixture({
-          plugins: [{ id: 'ecc@ecc', scope: sourceScope, enabled: true, version: '1.9.0' }],
+          plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: sourceScope, enabled: true, version: '1.9.0' }],
           marketplaces: [{
-            name: 'ecc',
+            name: 'agentic-engineering-os',
             source: 'github',
-            repo: 'affaan-m/ECC',
+            repo: 'daryajj01-hgd/Agentic-engineering-os',
             scope: sourceScope,
           }],
         }, fixture => {
@@ -842,13 +842,13 @@ test('all interactive choices from an existing install update or migrate to the 
           );
           assert.match(
             result.stdout,
-            new RegExp(`ECC ${expectedAction} ecc@ecc at ${selectedScope} scope`)
+            new RegExp(`ECC ${expectedAction} agentic-engineering-os@agentic-engineering-os at ${selectedScope} scope`)
           );
           assert.match(result.stdout, new RegExp(`Hook preference: ${hookMode}`));
 
           const state = JSON.parse(fs.readFileSync(fixture.statePath, 'utf8'));
           assert.deepStrictEqual(state.plugins, [{
-            id: 'ecc@ecc',
+            id: 'agentic-engineering-os@agentic-engineering-os',
             scope: selectedScope,
             enabled: true,
             version: '2.0.0',
@@ -856,7 +856,7 @@ test('all interactive choices from an existing install update or migrate to the 
           const settings = JSON.parse(
             fs.readFileSync(path.join(fixture.configDir, 'settings.json'), 'utf8')
           );
-          const stored = settings.pluginConfigs['ecc@ecc'].options;
+          const stored = settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options;
           assert.strictEqual(stored.hooks_enabled, hookMode !== 'off');
           assert.strictEqual(stored.hook_profile, hookMode === 'off' ? 'standard' : hookMode);
         });
@@ -875,12 +875,12 @@ test('interactive named choices install and persist the selected configuration',
     });
     assert.ifError(result.error);
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    assert.match(result.stdout, /ECC installed ecc@ecc at project scope/);
+    assert.match(result.stdout, /Agentic Engineering OS installed agentic-engineering-os@agentic-engineering-os at project scope/);
     assert.match(result.stdout, /Hook preference: strict/);
 
     const state = JSON.parse(fs.readFileSync(fixture.statePath, 'utf8'));
     assert.deepStrictEqual(state.plugins, [{
-      id: 'ecc@ecc',
+      id: 'agentic-engineering-os@agentic-engineering-os',
       scope: 'project',
       enabled: true,
       version: '2.0.0',
@@ -888,7 +888,7 @@ test('interactive named choices install and persist the selected configuration',
     const settings = JSON.parse(
       fs.readFileSync(path.join(fixture.configDir, 'settings.json'), 'utf8')
     );
-    const stored = settings.pluginConfigs['ecc@ecc'].options;
+    const stored = settings.pluginConfigs['agentic-engineering-os@agentic-engineering-os'].options;
     assert.strictEqual(stored.hooks_enabled, true);
     assert.strictEqual(stored.hook_profile, 'strict');
   });
@@ -906,7 +906,7 @@ test('invalid interactive choices explain the problem and allow a retry', () => 
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
     assert.match(result.stdout, /Please choose 1, 2, or 3/);
     assert.match(result.stdout, /Please choose 1, 2, 3, or 4/);
-    assert.match(result.stdout, /ECC would-install ecc@ecc at project scope/);
+    assert.match(result.stdout, /Agentic Engineering OS would-install agentic-engineering-os@agentic-engineering-os at project scope/);
     assert.match(result.stdout, /Hook preference: minimal/);
     assert.strictEqual(hasMutation(fixture), false);
   });
@@ -922,7 +922,7 @@ test('interactive cancellation after non-default choices performs no mutation', 
     });
     assert.ifError(result.error);
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    assert.match(result.stdout, /ECC cancelled ecc@ecc at project scope/);
+    assert.match(result.stdout, /Agentic Engineering OS cancelled agentic-engineering-os@agentic-engineering-os at project scope/);
     assertNoSetupSpinner(`${result.stdout}${result.stderr}`);
     assert.strictEqual(hasMutation(fixture), false);
     assert.ok(!fs.existsSync(path.join(fixture.configDir, 'settings.json')));
@@ -956,9 +956,9 @@ test('interactive mode flag still prompts for missing scope and hook choices', (
     });
     assert.ifError(result.error);
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
-    assert.match(result.stdout, /Where should Claude enable ecc@ecc\?/);
+    assert.match(result.stdout, /Where should Claude enable agentic-engineering-os@agentic-engineering-os\?/);
     assert.match(result.stdout, /How should ECC hooks run\?/);
-    assert.match(result.stdout, /ECC would-install ecc@ecc at local scope/);
+    assert.match(result.stdout, /Agentic Engineering OS would-install agentic-engineering-os@agentic-engineering-os at local scope/);
     assert.match(result.stdout, /Hook preference: strict/);
   });
 });
@@ -967,17 +967,17 @@ test('interactive defaults preserve an existing install scope and hook preferenc
   if (process.platform === 'win32') return;
 
   withFixture({
-    plugins: [{ id: 'ecc@ecc', scope: 'local', enabled: true, version: '1.9.0' }],
+    plugins: [{ id: 'agentic-engineering-os@agentic-engineering-os', scope: 'local', enabled: true, version: '1.9.0' }],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'local',
     }],
   }, fixture => {
     fs.writeFileSync(path.join(fixture.configDir, 'settings.json'), JSON.stringify({
       pluginConfigs: {
-        'ecc@ecc': {
+        'agentic-engineering-os@agentic-engineering-os': {
           options: { hooks_enabled: true, hook_profile: 'minimal' },
         },
       },
@@ -991,7 +991,7 @@ test('interactive defaults preserve an existing install scope and hook preferenc
     assert.strictEqual(result.status, 0, `${result.stdout}\n${result.stderr}`);
     assert.match(result.stdout, /Choose \[3\]:/);
     assert.match(result.stdout, /Choose \[2\]:/);
-    assert.match(result.stdout, /ECC would-update ecc@ecc at local scope/);
+    assert.match(result.stdout, /Agentic Engineering OS would-update agentic-engineering-os@agentic-engineering-os at local scope/);
     assert.match(result.stdout, /Hook preference: minimal/);
     assert.strictEqual(hasMutation(fixture), false);
   });
@@ -1002,19 +1002,19 @@ test('partial migration requires an explicit destination and preserves stored ho
 
   withFixture({
     plugins: [
-      { id: 'ecc@ecc', scope: 'user', enabled: true, version: '1.9.0' },
-      { id: 'ecc@ecc', scope: 'project', enabled: true, version: '2.0.0' },
+      { id: 'agentic-engineering-os@agentic-engineering-os', scope: 'user', enabled: true, version: '1.9.0' },
+      { id: 'agentic-engineering-os@agentic-engineering-os', scope: 'project', enabled: true, version: '2.0.0' },
     ],
     marketplaces: [{
-      name: 'ecc',
+      name: 'agentic-engineering-os',
       source: 'github',
-      repo: 'affaan-m/ECC',
+      repo: 'daryajj01-hgd/Agentic-engineering-os',
       scope: 'user',
     }],
   }, fixture => {
     fs.writeFileSync(path.join(fixture.configDir, 'settings.json'), JSON.stringify({
       pluginConfigs: {
-        'ecc@ecc': {
+        'agentic-engineering-os@agentic-engineering-os': {
           options: { hooks_enabled: true, hook_profile: 'minimal' },
         },
       },
@@ -1028,7 +1028,7 @@ test('partial migration requires an explicit destination and preserves stored ho
     assert.match(result.stdout, /Choose: /);
     assert.match(result.stdout, /Please choose 1, 2, or 3/);
     assert.match(result.stdout, /Choose \[2\]:/);
-    assert.match(result.stdout, /ECC would-resume ecc@ecc at project scope/);
+    assert.match(result.stdout, /Agentic Engineering OS would-resume agentic-engineering-os@agentic-engineering-os at project scope/);
     assert.match(result.stdout, /Previous scope: user/);
     assert.match(result.stdout, /Hook preference: minimal/);
     assert.strictEqual(hasMutation(fixture), false);
