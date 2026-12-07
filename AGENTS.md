@@ -90,26 +90,26 @@ This is a **production-ready AI coding plugin** providing 72 specialized agents,
 ## Agent Orchestration
 
 Use agents proactively without user prompt:
-- Complex feature requests → **ecc:planner**
-- Code just written/modified → **ecc:code-reviewer**
-- Bug fix or new feature → **ecc:tdd-guide**
-- Architectural decision → **ecc:architect**
-- Security-sensitive code → **ecc:security-reviewer**
-- Brownfield project onboarding → **ecc:spec-miner**
-- Autonomous loops / loop monitoring → **ecc:loop-operator**
-- Harness config reliability and cost → **ecc:harness-optimizer**
-- RAG/retrieval pipeline changes → **ecc:rag-pipeline-reviewer**
-- Performance bottleneck or slow code → **ecc:performance-optimizer**
-- React/JSX changes → **ecc:react-reviewer**
-- Vue changes → **ecc:vue-reviewer**
-- Swift changes → **ecc:swift-reviewer**
-- C# changes → **ecc:csharp-reviewer**
-- PHP changes → **ecc:php-reviewer**
-- Flutter/Dart changes → **ecc:flutter-reviewer**
-- Healthcare/clinical code → **ecc:healthcare-reviewer**
-- UI component design → **ecc:a11y-architect**
-- Open-source release prep → **ecc:opensource-forker** → **ecc:opensource-sanitizer** → **ecc:opensource-packager**
-- Agent output quality check → **ecc:agent-evaluator**
+- Complex feature requests → **agentic-engineering-os:planner**
+- Code just written/modified → **agentic-engineering-os:code-reviewer**
+- Bug fix or new feature → **agentic-engineering-os:tdd-guide**
+- Architectural decision → **agentic-engineering-os:architect**
+- Security-sensitive code → **agentic-engineering-os:security-reviewer**
+- Brownfield project onboarding → **agentic-engineering-os:spec-miner**
+- Autonomous loops / loop monitoring → **agentic-engineering-os:loop-operator**
+- Harness config reliability and cost → **agentic-engineering-os:harness-optimizer**
+- RAG/retrieval pipeline changes → **agentic-engineering-os:rag-pipeline-reviewer**
+- Performance bottleneck or slow code → **agentic-engineering-os:performance-optimizer**
+- React/JSX changes → **agentic-engineering-os:react-reviewer**
+- Vue changes → **agentic-engineering-os:vue-reviewer**
+- Swift changes → **agentic-engineering-os:swift-reviewer**
+- C# changes → **agentic-engineering-os:csharp-reviewer**
+- PHP changes → **agentic-engineering-os:php-reviewer**
+- Flutter/Dart changes → **agentic-engineering-os:flutter-reviewer**
+- Healthcare/clinical code → **agentic-engineering-os:healthcare-reviewer**
+- UI component design → **agentic-engineering-os:a11y-architect**
+- Open-source release prep → **agentic-engineering-os:opensource-forker** → **agentic-engineering-os:opensource-sanitizer** → **agentic-engineering-os:opensource-packager**
+- Agent output quality check → **agentic-engineering-os:agent-evaluator**
 
 Use parallel execution for independent operations — launch multiple agents simultaneously.
 
@@ -163,9 +163,9 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 
 ## Development Workflow
 
-1. **Plan** — Use ecc:planner agent, identify dependencies and risks, break into phases
-2. **TDD** — Use ecc:tdd-guide agent, write tests first, implement, refactor
-3. **Review** — Use ecc:code-reviewer agent immediately, address CRITICAL/HIGH issues
+1. **Plan** — Use agentic-engineering-os:planner agent, identify dependencies and risks, break into phases
+2. **TDD** — Use agentic-engineering-os:tdd-guide agent, write tests first, implement, refactor
+3. **Review** — Use agentic-engineering-os:code-reviewer agent immediately, address CRITICAL/HIGH issues
 4. **Capture knowledge in the right place**
    - Personal debugging notes, preferences, and temporary context → auto memory
    - Team/project knowledge (architecture decisions, API changes, runbooks) → the project's existing docs structure
