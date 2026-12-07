@@ -1,21 +1,19 @@
-# ECC for Gemini CLI
+# Agentic Engineering OS for Gemini CLI
 
-This file provides Gemini CLI with the baseline ECC workflow, review standards, and security checks for repositories that install the Gemini target.
+This file provides Gemini CLI with project-wide engineering practices, review standards, and security checks.
 
 ## Overview
 
-ECC is a cross-harness coding system with 72 specialized agents, 328 skills, and 99 commands.
+Agentic Engineering OS provides reusable engineering workflows across supported coding environments. Gemini CLI support is focused on project-local instructions in `.gemini/GEMINI.md`, together with the shared tools and configuration assets installed for the Gemini target.
 
-Gemini support is currently focused on a strong project-local instruction layer via `.gemini/GEMINI.md`, plus the shared MCP catalog and package-manager setup assets shipped by the installer.
-
-## Core Workflow
+## Core workflow
 
 1. Plan before editing large features.
 2. Prefer test-first changes for bug fixes and new functionality.
 3. Review for security before shipping.
 4. Keep changes self-contained, readable, and easy to revert.
 
-## Coding Standards
+## Coding standards
 
 - Prefer immutable updates over in-place mutation.
 - Keep functions small and files focused.
@@ -23,7 +21,7 @@ Gemini support is currently focused on a strong project-local instruction layer 
 - Never hardcode secrets.
 - Fail loudly with clear error messages instead of silently swallowing problems.
 
-## Security Checklist
+## Security checklist
 
 Before any commit:
 
@@ -31,18 +29,18 @@ Before any commit:
 - All external input validated
 - Parameterized queries for database writes
 - Sanitized HTML output where applicable
-- Authz/authn checked for sensitive paths
+- Authorization and authentication checked for sensitive paths
 - Error messages scrubbed of sensitive internals
 
-## Delivery Standards
+## Delivery standards
 
 - Use conventional commits: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`
 - Run targeted verification for touched areas before shipping
 - Prefer contained local implementations over adding new third-party runtime dependencies
 
-## ECC Areas To Reuse
+## Useful project resources
 
-- `AGENTS.md` for repo-wide operating rules
+- `AGENTS.md` for repository-wide operating rules
 - `skills/` for deep workflow guidance
-- `commands/` for slash-command patterns worth adapting into prompts/macros
+- `commands/` for reusable command patterns
 - `mcp-configs/` for shared connector baselines
